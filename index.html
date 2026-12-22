@@ -85,6 +85,8 @@ header h1 span{color:var(--acc)}
 .list li:first-child{border-top:0}
 .x{width:44px;height:44px;border:0;background:none;color:var(--mute);border-radius:10px;font-size:20px}
 input[type=text],input[type=number],input[type=time],input[type=date],select,textarea{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;font-size:16px;width:100%}
+input[type=time],input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left}
+input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 textarea{min-height:110px;font-size:14px;font-family:ui-monospace,Consolas,monospace}
 label.f{display:block;margin:0 0 12px}
 label.f>span{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
