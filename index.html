@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100c18">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nightside">
+<title>Nightside</title>
+<meta name="claude:search" content="Nightside is a dark, low-glare phone app for night-shift nurses. It counts down the current shift, logs caffeine and water, builds a week of sleep windows from the shift schedule, and totals hours by week and pay period. Everything stays in the browser on the device. A shift planner, sleep schedule and caffeine tracker in one.">
+<style>
+:root{color-scheme:dark;--bg:#100c18;--pan:#1a1424;--pan2:#241c31;--line:#33293f;--ink:#ece6f2;--mute:#a99fb8;--acc:#ff8fa3;--accInk:#2a0d14;--slp:#8c96ff;--nap:#c0c4ff;--wat:#6cc6d9;--bad:#ffb09c;--shift:#ff8fa3;--pay:#6fd69a;--due:#ffc857;--dead:#b9a6ff;--btn:#ff8fa3;--btnInk:#2a0d14;--hol:#7fd1ff}
+:root[data-red]{--bg:#000;--pan:#130302;--pan2:#1d0605;--line:#3d0c09;--ink:#ff6b5d;--mute:#dd5a4c;--acc:#ff3b2f;--accInk:#000;--slp:#9c2219;--nap:#6a170f;--wat:#d2402f;--bad:#ff6b5d;--shift:#ff3b2f;--pay:#ff6b5d;--due:#ff6b5d;--dead:#ff6b5d;--btn:#8a1c13;--btnInk:#ffa79c;--hol:#ff6b5d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+#view:focus{outline:none}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+a{color:var(--acc)}
+.wrap{max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+header .hb{display:flex;gap:8px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 10px}
+header h1{font-size:20px;line-height:1.1;margin:0;font-weight:800;letter-spacing:.01em}
+header h1 span{color:var(--acc)}
+.clock{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--pan);display:grid;place-items:center}
+.ib svg{width:22px;height:22px}
+.bar-msg{background:var(--pan2);border:1px solid var(--bad);color:var(--ink);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 10px;font-weight:700;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.card h2 .t{display:flex;align-items:center;gap:8px}
+.card h2 svg{width:18px;height:18px;color:var(--mute)}
+.muted{color:var(--mute)}
+.small{font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+.hero{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:360px){.hero{grid-template-columns:120px minmax(0,1fr)}}
+.ring{position:relative;aspect-ratio:1}
+.ring svg{width:100%;height:100%;display:block}
+.ring .trk{fill:none;stroke:var(--pan2);stroke-width:10}
+.ring .prg{fill:none;stroke:var(--acc);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .6s}
+.ring .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-size:26px;line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}
+.ring .mid span{font-size:13px;color:var(--mute)}
+.hero p{margin:0 0 4px}
+.hero .big{font-size:18px;font-weight:700;line-height:1.25}
+.btn{min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--pan2);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.pri{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
+.btn.dng{border-color:var(--bad);color:var(--bad)}
+.bad{color:var(--bad);font-weight:700}
+.bad::before{content:"\25B2  ";font-size:.8em}
+:root[data-red] .bad,:root[data-red] .warn,:root[data-red] .g.warn{text-decoration:underline;text-decoration-thickness:2px;font-weight:800}
+:root[data-red] .bar-msg{border-width:2px;border-style:dashed}
+:root[data-red] .meter.over i{background:repeating-linear-gradient(135deg,var(--bad) 0 4px,#000 4px 7px)}
+:root[data-red] .btn.dng{border-width:2px;border-style:double;font-weight:800}
+.btn.full{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.sp{justify-content:space-between}
+.chip{min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--pan2);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.chip.next{border-color:var(--acc);color:var(--acc)}
+.chip.done{text-decoration:line-through;color:var(--mute)}
+.chip.next.done{color:var(--mute);border-color:var(--line)}
+.chip[aria-pressed=true] .muted{color:inherit}
+.chip[aria-pressed=true].done{color:var(--accInk)}
+.meter{height:10px;border-radius:6px;background:var(--pan2);overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.meter.w i{background:var(--wat)}
+.meter.over i{background:var(--bad)}
+.kpi{font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi small{font-size:15px;font-weight:600;color:var(--mute)}
+.cups{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.cups i{width:18px;height:22px;border-radius:3px 3px 6px 6px;border:2px solid var(--wat);opacity:.45}
+.cups i.f{background:var(--wat);opacity:1}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.x{width:44px;height:44px;border:0;background:none;color:var(--mute);border-radius:10px;font-size:20px}
+input[type=text],input[type=number],input[type=time],input[type=date],select,textarea{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;font-size:16px;width:100%}
+textarea{min-height:110px;font-size:14px;font-family:ui-monospace,Consolas,monospace}
+label.f{display:block;margin:0 0 12px}
+label.f>span{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.inline{display:flex;gap:8px;align-items:center}
+.inline input,.inline select{width:auto;flex:1}
+/* sleep */
+.day{padding:12px 0;border-top:1px solid var(--line)}
+.day:first-of-type{border-top:0;padding-top:0}
+.day h3{font-size:15px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
+.tl{position:relative;height:26px;border-radius:8px;background:var(--pan2);overflow:hidden}
+.tl i{position:absolute;top:0;bottom:0}
+.tl .s{background:var(--slp)}
+.tl .n{background:var(--nap)}
+.tl .r{background:var(--slp);opacity:.7}
+.tl .w{background:var(--shift)}
+.tl .c{width:2px;background:var(--ink);top:-2px;bottom:-2px}
+.tl .now{width:2px;background:#fff;box-shadow:0 0 0 1px var(--bg)}
+:root[data-red] .tl .now{background:var(--ink)}
+.ticks{position:relative;height:14px;font-size:11px;line-height:14px;color:var(--mute);margin-top:2px;font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;top:0;white-space:nowrap}
+.ev{list-style:none;margin:8px 0 0;padding:0;font-size:14px}
+.ev li{display:flex;gap:8px;align-items:baseline;padding:2px 0}
+.ev .dot{width:10px;height:10px;border-radius:3px;flex:none;transform:translateY(1px)}
+.ev .warn{color:var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin:0 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dh{text-align:center;font-size:12px;color:var(--mute);padding:2px 0}
+.cal button{min-height:58px;border-radius:10px;border:1px solid transparent;background:var(--pan2);padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;font-variant-numeric:tabular-nums}
+.cal button.out{opacity:.4}
+.cal button.today{border-color:var(--ink)}
+.cal button.has{background:color-mix(in srgb,var(--acc) 22%,var(--pan2))}
+.cal button.has.night{background:color-mix(in srgb,var(--slp) 26%,var(--pan2))}
+.cal button em{font-style:normal;font-size:12px;font-weight:700;color:var(--acc);line-height:1.15;max-width:100%;overflow:hidden;white-space:normal;overflow-wrap:anywhere;text-align:center}
+.cal button.night em{color:var(--nap)}
+.cal button.pay{box-shadow:inset 0 -4px 0 var(--pay)}
+.cal button.off{background-image:repeating-linear-gradient(135deg,transparent 0 4px,color-mix(in srgb,var(--mute) 30%,transparent) 4px 6px)!important}
+.cal em s{text-decoration-thickness:2px}
+.mks{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;font-size:11px;line-height:1.1;font-weight:800}
+.g{font-weight:800}
+.g.hol{color:var(--hol)}.g.pay{color:var(--pay)}.g.due{color:var(--due)}.g.dead{color:var(--dead)}.g.warn{color:var(--bad)}.g.off{color:var(--mute)}
+.bdg{display:inline-block;font-size:11px;font-weight:800;line-height:1.3;border:1px solid var(--mute);border-radius:6px;padding:0 4px;margin-left:4px;white-space:nowrap}
+.legend i.hatch{background:repeating-linear-gradient(135deg,transparent 0 3px,var(--mute) 3px 4px);border:1px solid var(--mute)}
+.tkrow{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:44px;margin:0 0 10px}
+.tkrow input{width:28px;height:28px;flex:none;accent-color:var(--acc)}
+.fillbar{background:var(--pan2);border:1px solid var(--acc);border-radius:12px;padding:10px;margin:0 0 10px}
+.tot{display:grid;gap:10px}
+.tot .r{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(8px);z-index:5}
+nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+nav a{min-height:52px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600}
+nav a svg{width:22px;height:22px}
+nav a[aria-current=page]{color:var(--acc);background:var(--pan)}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--pan);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0 0 12px;font-size:18px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--pan2);border:1px solid var(--acc);color:var(--ink);padding:10px 14px;border-radius:12px;z-index:20;max-width:calc(100% - 32px);font-size:14px}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.empty{text-align:center;padding:12px 4px}
+.empty p{margin:0 0 12px}
+button.ib[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.ib.sm{width:44px;height:44px;border-radius:50%;font-weight:800;font-size:14px;flex:none}
+.sl{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Night<span>side</span></h1>
+      <div class="clock" id="clock"></div>
+    </div>
+    <div class="hb"><button class="ib" id="redBtn" data-a="red" aria-label="Red night-vision mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <a class="ib" href="#prefs" aria-label="Settings" id="gear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.9 1.9M17.5 17.5l1.9 1.9M2.5 12h2.6M18.9 12h2.6M4.6 19.4l1.9-1.9M17.5 6.5l1.9-1.9"/></svg></a></div>
+  </header>
+  <div id="msg" class="bar-msg" role="status" hidden></div>
+  <main id="view"></main>
+</div>
+<nav aria-label="Main" id="nav"><div>
+  <a href="#tonight" data-v="tonight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>Tonight</a>
+  <a href="#sleep" data-v="sleep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>Sleep plan</a>
+  <a href="#shifts" data-v="shifts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Shifts</a>
+</div></nav>
+<div id="sheet" class="scrim" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+{
+'use strict';
+const KEY = 'nightside.v1';
+const H = 3600e3, M = 60e3, D = 864e5;
+const DEF = {
+  v: 2, shifts: [], logs: [], marks: [],
+  set: {
+    h24: null, commute: 20, sleep: 7.5, bed: '22:30', caf: 400, cafGap: 6, water: 8,
+    week: 0, payStart: '', payLen: 14, target: 36, red: false,
+    presets: [{ n: 'Night', s: '19:00', e: '07:00' }, { n: 'Day', s: '07:00', e: '19:30' }],
+    arrive: 15, nap: 90, rec: 3, wind: 30, dayBuf: 45, runGap: 20, awake: 16, soon: 2, brk: 30, keep: 35,
+    drinks: [90, 40, 35], payday: '', payEvery: 14, setup: false, bk: '', born: '',
+    track: { pay: true, off: true, tags: true, due: true, dead: true, rest: true, hol: true }
+  }
+};
+const TRACKS = ['pay', 'off', 'tags', 'due', 'dead', 'rest', 'hol'];
+const TAGS = [['call', 'On call', 'ON CALL'], ['cx', 'Called off', 'CALLED OFF'], ['chg', 'Charge', 'CHG'], ['ot', 'Overtime / extra', 'OT'], ['hol', 'Holiday', 'HOL']];
+const TAGIDS = TAGS.map(t => t[0]);
+const OFFT = ['PTO', 'Vacation', 'Requested off'];
+const OFFS = { PTO: 'PTO', Vacation: 'Vac', 'Requested off': 'Req' };
+const DUES = ['RN licence renewal', 'BLS', 'NRP', 'S.T.A.B.L.E.', 'RNC-NIC', 'Competency', 'CEUs due', 'Certification reimbursement'];
+const DEAD = 'Schedule requests due';
+const MAXMARKS = 300;
+const DRINKS = [
+  { n: 'Coffee, 8 oz', mg: 90 },
+  { n: 'Tea, 8 oz', mg: 40 },
+  { n: 'Soda, 12 oz', mg: 35 }
+];
+const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+const $ = id => document.getElementById(id);
+const clone = o => JSON.parse(JSON.stringify(o));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const dk = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const P = s => {
+  if (typeof s !== 'string') return null;
+  const m = /^(\d{4})-(\d\d)-(\d\d)(?:T(\d\d):(\d\d))?$/.exec(s); if (!m) return null;
+  const y = +m[1], mo = m[2] - 1, dd = +m[3], h = +(m[4] || 0), mi = +(m[5] || 0);
+  if (h > 23 || mi > 59) return null;
+  const d = new Date(y, mo, dd, h, mi);
+  return d.getFullYear() === y && d.getMonth() === mo && d.getDate() === dd ? d : null;
+};
+const L = d => `${dk(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const day0 = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, d.getHours(), d.getMinutes());
+const isHM = s => typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
+const hm = s => { const [a, b] = s.split(':').map(Number); return a * 60 + b; };
+const at = (d, t) => { const m = hm(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(m / 60), m % 60); };
+const now = () => (typeof window.__nsNow === 'number' ? new Date(window.__nsNow) : new Date());
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+/* ---------- storage ---------- */
+let store = null;
+try { store = window.localStorage; } catch (e) { store = null; }
+const msgs = new Set();
+function warn(t) { msgs.add(t); showMsgs(); }
+function showMsgs() { const el = $('msg'); el.hidden = !msgs.size; el.textContent = [...msgs].join(' '); }
+
+function validShift(x) {
+  if (!x || typeof x !== 'object' || typeof x.id !== 'string') return false;
+  const S = P(x.s), E = P(x.e);
+  if (!(S && E && E > S && E - S <= 24 * H + H && (x.t === undefined || typeof x.t === 'string'))) return false;
+  const r = makeShift(x.s.slice(0, 10), x.s.slice(11), x.e.slice(11), '', 'chk'); // must survive the editor unchanged
+  return !!(r && r.s === x.s && r.e === x.e);
+}
+const dateOnly = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && !!P(s);
+const dayN = (a, b) => Math.round((day0(b) - day0(a)) / D); // whole calendar days, so daylight saving cannot shift it
+function validMark(m) {
+  if (!m || typeof m !== 'object' || !['off', 'due', 'dead'].includes(m.k) || !dateOnly(m.d) || typeof m.t !== 'string') return null;
+  const t = m.t.trim();
+  if (t.length > 40) return null;
+  if (m.k === 'off') {
+    if (!OFFT.includes(m.t) || !dateOnly(m.e) || m.e < m.d || dayN(P(m.d), P(m.e)) + 1 > 60) return null;
+    return { k: 'off', d: m.d, e: m.e, t: m.t };
+  }
+  if (m.k === 'due' && !t) return null;
+  return { k: m.k, d: m.d, t: t || DEAD };
+}
+const failWith = (code, msg) => Object.assign(new Error(msg), { code });
+function uniqueId(id, seen) {
+  let v = typeof id === 'string' && id && !seen.has(id) ? id : uid();
+  while (seen.has(v)) v = uid();
+  seen.add(v); return v;
+}
+function normalize(d) {
+  let wv = null;
+  if (d && d.app === 'nightside' && d.data) { wv = d.v; d = d.data; }
+  if (!d || typeof d !== 'object' || !Array.isArray(d.shifts)) throw failWith('bad', 'not nightside data');
+  for (const v of [wv, d.v]) if (v !== undefined && v !== null) {
+    if (typeof v === 'number' && v > 2) throw failWith('newer', 'made by a newer version');
+    if (v !== 1 && v !== 2) throw failWith('bad', 'unsupported version');
+  }
+  if (d.logs !== undefined && !Array.isArray(d.logs)) throw failWith('bad', 'logs must be a list');
+  const o = clone(DEF);
+  const good = d.shifts.filter(validShift);
+  o.dropped = d.shifts.length - good.length; o.droppedMarks = 0;
+  if (d.shifts.length && !good.length) throw failWith('none', 'no readable shifts');
+  const seenS = new Set();
+  o.shifts = good.map(x => {
+    const n = { id: uniqueId(x.id, seenS), s: x.s, e: x.e, t: (x.t || '').slice(0, 40) };
+    if (x.g !== undefined && x.g !== null) {
+      if (!Array.isArray(x.g)) o.droppedMarks++;
+      else { const c = []; for (const v of x.g) { if (!TAGIDS.includes(v)) o.droppedMarks++; else if (!c.includes(v)) c.push(v); } if (c.length) n.g = c; }
+    }
+    return n;
+  });
+  if (d.marks !== undefined && !Array.isArray(d.marks)) o.droppedMarks++;
+  else if (Array.isArray(d.marks)) {
+    const seenM = new Set();
+    for (const m of d.marks) {
+      const c = validMark(m);
+      if (!c || o.marks.length >= MAXMARKS) { o.droppedMarks++; continue; }
+      c.id = uniqueId(m.id, seenM); o.marks.push(c);
+    }
+  }
+  const seenL = new Set();
+  o.logs = []; o.droppedLogs = 0;
+  if (Array.isArray(d.logs)) for (const l of d.logs) {
+    if (l && typeof l === 'object' && l.k === 'r') continue; // care ticks from older versions: that feature is gone, so drop them quietly
+    if (!l || typeof l !== 'object' || typeof l.k !== 'string' || !/^[cw]$/.test(l.k) || !Number.isFinite(l.at)) { o.droppedLogs++; continue; }
+    if (l.k === 'c') {
+      if (!Number.isInteger(l.mg) || l.mg < 1 || l.mg > 1000) { o.droppedLogs++; continue; }
+      const g = { id: uniqueId(l.id, seenL), k: 'c', at: l.at, mg: l.mg };
+      if (typeof l.n === 'string') g.n = l.n.slice(0, 40);
+      o.logs.push(g);
+    } else o.logs.push({ id: uniqueId(l.id, seenL), k: 'w', at: l.at });
+  }
+  const s = d.set && typeof d.set === 'object' ? d.set : {};
+  for (const k of Object.keys(o.set)) {
+    if (!(k in s)) continue;
+    if (k === 'h24') { if (s.h24 === null || typeof s.h24 === 'boolean') o.set.h24 = s.h24; continue; }
+    if (k === 'presets') {
+      if (Array.isArray(s.presets)) { const p = s.presets.filter(p => p && typeof p.n === 'string' && isHM(p.s) && isHM(p.e)).map(p => ({ n: p.n.slice(0, 16), s: p.s, e: p.e })); if (p.length) o.set.presets = p.slice(0, 8); }
+      continue;
+    }
+    if (k === 'track') {
+      const c = s.track;
+      if (c && typeof c === 'object') for (const t of TRACKS) o.set.track[t] = typeof c[t] === 'boolean' ? c[t] : true;
+      continue;
+    }
+    if (k === 'drinks') {
+      if (Array.isArray(s.drinks)) o.set.drinks = o.set.drinks.map((v, i) => Number.isInteger(s.drinks[i]) && s.drinks[i] >= 1 && s.drinks[i] <= 1000 ? s.drinks[i] : v);
+      continue;
+    }
+    if (typeof s[k] === typeof o.set[k]) o.set[k] = s[k];
+  }
+  const S = o.set;
+  if (!('brk' in s)) S.brk = 0; // saved before the unpaid-break setting existed: keep their hours as they were
+  if (!('commute' in s)) S.commute = 30;
+  S.setup = s.setup === false ? false : true; // anything that was saved before the setup screen existed is an existing user
+  if (typeof S.bk !== 'string' || (S.bk && !dateOnly(S.bk))) S.bk = '';
+  if (typeof S.born !== 'string' || (S.born && !dateOnly(S.born))) S.born = '';
+  const nf = (v, d) => Number.isFinite(+v) ? +v : d;
+  S.commute = clamp(nf(S.commute, 20), 0, 240); S.sleep = clamp(nf(S.sleep, 7.5), 4, 12); S.caf = clamp(nf(S.caf, 400), 0, 2000);
+  S.cafGap = clamp(nf(S.cafGap, 6), 0, 12); S.water = clamp(Math.round(nf(S.water, 8)), 1, 30); S.week = [0, 1, 6].includes(S.week) ? S.week : 0;
+  S.payLen = [7, 14].includes(S.payLen) ? S.payLen : 14; S.target = clamp(nf(S.target, 36), 1, 100);
+  if (!isHM(S.bed)) S.bed = '22:30';
+  if (typeof S.payStart !== 'string' || (S.payStart && !P(S.payStart))) S.payStart = '';
+  if (S.payday && !dateOnly(S.payday)) S.payday = '';
+  S.payEvery = [7, 14].includes(S.payEvery) ? S.payEvery : 14;
+  const ri = (k, d, a, b) => { S[k] = clamp(Math.round(nf(S[k], d)), a, b); }, rf = (k, d, a, b) => { S[k] = clamp(nf(S[k], d), a, b); };
+  ri('arrive', 15, 0, 90); ri('nap', 90, 0, 180); rf('rec', 3, 1, 6); ri('wind', 30, 0, 120); ri('dayBuf', 45, 30, 180);
+  rf('runGap', 20, 12, 48); rf('awake', 16, 10, 24); rf('soon', 2, 0.5, 6); ri('brk', 30, 0, 120); ri('keep', 35, 7, 365);
+  return o;
+}
+const nightBed = (endHM, cm, wind) => { const m = (hm(endHM) + cm + wind) % 1440; return `${pad(Math.floor(m / 60))}:${pad(m % 60)}`; };
+// Days off stay on nights. A bedtime the person set is used as is; the untouched 22:30 default is replaced by the last night shift's end + drive + wind-down.
+function bedT() {
+  const s = st.set;
+  if (s.bed !== '22:30') return s.bed;
+  const last = active().filter(isNight).reduce((m, x) => !m || x.S > m.S ? x : m, null);
+  return last ? nightBed(pad(last.E.getHours()) + ':' + pad(last.E.getMinutes()), s.commute, s.wind) : s.bed;
+}
+const NOSTORE = 'This browser is not letting Nightside save, so entries disappear when the page closes. Settings has a backup you can copy.';
+function load() {
+  if (!store) { warn(NOSTORE); return clone(DEF); }
+  let raw = null;
+  try { raw = store.getItem(KEY); }
+  catch (e) { holdSave = true; warn('Saved data could not be read, so nothing will be saved over it this session.'); return clone(DEF); }
+  if (!raw) return clone(DEF);
+  const keepRaw = () => {
+    let kept = false;
+    try {
+      for (let i = 0; i < store.length; i++) { const k = store.key(i); if (k && UNREAD.test(k) && store.getItem(k) === raw) kept = true; }
+      if (!kept) { store.setItem(KEY + '.unreadable-' + Date.now(), raw); kept = true; }
+    } catch (_) { }
+    return kept;
+  };
+  try {
+    const o = normalize(JSON.parse(raw));
+    if (o.dropped || o.droppedLogs || o.droppedMarks) {
+      const kept = keepRaw();
+      if (!kept) { holdSave = true; brokenRaw = raw; }
+      const bits = [];
+      if (o.dropped) bits.push(`${o.dropped} saved shift${o.dropped === 1 ? ' was' : 's were'} damaged`);
+      if (o.droppedLogs) bits.push(`${o.droppedLogs} saved log entr${o.droppedLogs === 1 ? 'y was' : 'ies were'} damaged`);
+      if (o.droppedMarks) bits.push(`${o.droppedMarks} saved date or tag entr${o.droppedMarks === 1 ? 'y was' : 'ies were'} damaged`);
+      warn(`${bits.join(' and ')} and could not be shown. ` + (kept ? 'The original was kept on this device.' : 'The original could not be copied aside, so Nightside will not save over it. Copy it from the backup box in Settings, then use Delete all to start fresh.'));
+    }
+    delete o.dropped; delete o.droppedLogs; delete o.droppedMarks; return o;
+  }
+  catch (e) {
+    brokenRaw = raw;
+    const kept = keepRaw();
+    if (!kept) holdSave = true;
+    warn(kept ? 'Saved data could not be read, so Nightside started fresh. The unreadable copy was kept on this device and is in the backup box in Settings.'
+      : 'Saved data could not be read and could not be copied aside, so Nightside will not save over it. Copy it from the backup box in Settings, then use Delete all to start fresh.');
+    return clone(DEF);
+  }
+}
+let saveFailed = false, holdSave = false, brokenRaw = '';
+const UNREAD = /^nightside\.v1\.unreadable-\d+$/;
+function save() {
+  if (st.set.setup && !st.set.born) st.set.born = dk(now()); // the day Nightside was first used, for the backup reminder
+  const cut = now().getTime() - st.set.keep * D;
+  st.logs = st.logs.filter(l => l.at >= cut);
+  if (!store || holdSave) return false;
+  try { store.setItem(KEY, JSON.stringify(st)); if (saveFailed) { saveFailed = false; msgs.delete(SAVE_ERR); showMsgs(); } return true; }
+  catch (e) { saveFailed = true; warn(SAVE_ERR); return false; }
+}
+const SAVE_ERR = 'Your last change could not be saved on this device (storage is full or blocked).';
+
+let st = load();
+const ui = { view: 'tonight', ym: '', fill: false, fp: 0, cafOpen: false, cafDraft: '', adv: false, cafInfo: false, setup: null };
+
+/* ---------- formatting ---------- */
+const h24 = () => st.set.h24 !== null ? st.set.h24 : /h2[34]/.test(new Intl.DateTimeFormat([], { hour: 'numeric' }).resolvedOptions().hourCycle || '');
+const ft = d => { d = new Date(d); const h = d.getHours(), m = d.getMinutes(); return h24() ? `${pad(h)}:${pad(m)}` : `${h % 12 || 12}:${pad(m)} ${h < 12 ? 'AM' : 'PM'}`; };
+const fshort = t => { const m = hm(t), h = Math.floor(m / 60), mi = m % 60; return h24() ? `${pad(h)}${pad(mi)}` : `${h % 12 || 12}${mi ? ':' + pad(mi) : ''}${h < 12 ? 'a' : 'p'}`; };
+const fdur = ms => { const t = Math.max(0, Math.round(ms / M)), d = Math.floor(t / 1440), h = Math.floor(t % 1440 / 60), m = t % 60; return d ? `${d}d ${h}h` : h ? `${h}h${m ? ' ' + m + 'm' : ''}` : `${m}m`; };
+const fh = ms => { const h = Math.round(ms / H * 100) / 100; return `${h} h`; };
+const fday = d => `${DOW[d.getDay()]} ${MON[d.getMonth()]} ${d.getDate()}`;
+function rel(d) {
+  const diff = Math.round((day0(d) - day0(now())) / D);
+  return diff === 0 ? 'Today' : diff === 1 ? 'Tomorrow' : diff === -1 ? 'Yesterday' : fday(d);
+}
+const relw = d => { const r = rel(d); return r === 'Today' ? '' : /^(Tomorrow|Yesterday)$/.test(r) ? r.toLowerCase() + ' ' : r + ' '; };
+const span = (a, b) => `${ft(a)}–${ft(b)}${day0(new Date(a)).getTime() !== day0(new Date(b)).getTime() ? ' (next day)' : ''}`;
+
+/* ---------- shifts & plan ---------- */
+const shifts = () => st.shifts.map(x => ({ ...x, S: P(x.s), E: P(x.e) })).sort((a, b) => a.S - b.S);
+const tg = x => st.set.track.tags && Array.isArray(x.g) ? x.g : [];
+const isCx = x => tg(x).includes('cx');
+const isCall = x => tg(x).includes('call');
+const active = () => shifts().filter(x => !isCx(x)); // called-off shifts are ignored by plans, totals and the countdown
+const drinks = () => DRINKS.map((d, i) => ({ n: d.n, mg: st.set.drinks[i] }));
+function makeShift(dateKey, s, e, t, id, g) {
+  const d = P(dateKey); if (!d || !isHM(s) || !isHM(e)) return null;
+  const S = at(d, s); let E = at(d, e);
+  if (hm(e) <= hm(s)) E = at(addD(d, 1), e);
+  const okT = (x, t) => x.getHours() * 60 + x.getMinutes() === hm(t); // a time skipped by daylight saving is not a real time
+  if (!okT(S, s) || !okT(E, e) || !(E > S)) return null;
+  const r = { id: id || uid(), s: L(S), e: L(E), t: (t || '').trim().slice(0, 40) };
+  if (Array.isArray(g) && g.length) r.g = TAGIDS.filter(v => g.includes(v));
+  return r;
+}
+const isNight = x => day0(x.E).getTime() !== day0(x.S).getTime() || x.S.getHours() >= 15;
+const overlaps = (S, E, skip) => active().filter(x => x.id !== skip && x.S < E && S < x.E);
+
+let planMemo = { k: null, v: null };
+function plan() {
+  const s = st.set;
+  const key = [Intl.DateTimeFormat().resolvedOptions().timeZone, s.commute, s.sleep, s.bed, s.arrive, s.nap, s.rec, s.wind, s.dayBuf, s.runGap, s.awake].join('/') + '|' + st.shifts.map(x => x.s + '|' + x.e + (isCx(x) ? '|x' : '')).join(',');
+  if (planMemo.k === key) return planMemo.v;
+  const v = planCalc(); planMemo = { k: key, v }; return v;
+}
+function planCalc() {
+  const list = active(), s = st.set, cm = s.commute * M, need = s.sleep * H, ar = s.arrive * M, wd = s.wind * M, run = s.runGap * H, ev = [];
+  const pre = cm + ar + 30 * M, post = cm + wd; // keep clear of a shift: get ready and drive before it, drive and wind down after it
+  list.forEach((x, i) => {
+    const prev = list[i - 1], next = list[i + 1];
+    const gapPrev = prev ? x.S - prev.E : Infinity, gapNext = next ? next.S - x.E : Infinity;
+    // a day shift followed straight by another shift: nothing else would flag that there is no room to sleep
+    if (prev && !isNight(prev) && gapPrev - pre - post < 30 * M) ev.push({ k: 'sleep', b: prev.E.getTime(), e: prev.E.getTime(), main: 1, txt: 'Sleep between shifts' });
+    if (isNight(x)) {
+      if (gapPrev > run && s.nap > 0) { const e = x.S.getTime() - pre; ev.push({ k: 'nap', b: e - s.nap * M, e, txt: 'Pre-shift nap' }); }
+      const b = x.E.getTime() + post;
+      if (gapNext <= run) {
+        const e = Math.min(b + need, next.S.getTime() - cm - 60 * M - ar);
+        ev.push({ k: 'sleep', b, e, main: 1, txt: 'Sleep between shifts' });
+      } else {
+        // days off stay on the night schedule: one full sleep right after the last night, no switch back to days
+        ev.push({ k: 'sleep', b, e: b + need, main: 1, txt: 'Sleep after your shift' });
+      }
+    } else if (!(prev && isNight(prev) && gapPrev <= run)) { // after a night shift, the "between shifts" sleep already covers this gap
+      const e = x.S.getTime() - cm - s.dayBuf * M - ar;
+      ev.push({ k: 'sleep', b: e - need, e, main: 1, txt: 'Sleep before your day shift' });
+    }
+  });
+  for (const v of ev) if (v.e < v.b) v.e = v.b;
+  ev.sort((a, b) => a.b - b.b);
+  // merge overlapping sleeps first (e.g. a night shift followed by a day shift)
+  // (an empty window means "no room here": it never takes part in merging)
+  const merged = [], empties = ev.filter(v => !(v.e > v.b));
+  for (const v of ev) {
+    if (!(v.e > v.b)) continue;
+    const last = merged[merged.length - 1];
+    if (last && v.b < last.e && last.k !== 'nap' && v.k !== 'nap') { last.e = Math.max(last.e, v.e); if (v.main) { last.main = 1; last.k = 'sleep'; last.txt = v.txt; } }
+    else merged.push({ ...v });
+  }
+  merged.push(...empties.map(v => ({ ...v })));
+  // then keep each sleep clear of every shift plus travel time and wind-down, on both sides
+  const out = [], gaps = [];
+  const mxE = []; list.forEach((x, i) => { mxE[i] = Math.max(i ? mxE[i - 1] : -Infinity, x.E.getTime()); });
+  let lo = 0;
+  for (const v of merged) {
+    const ob = v.e;
+    let pieces = v.e > v.b ? [[v.b, v.e]] : [];
+    while (lo < list.length && mxE[lo] + post <= v.b) lo++; // shifts that all ended before this window can be skipped
+    for (let i = lo; i < list.length; i++) {
+      const x = list[i];
+      if (x.S.getTime() - pre >= v.e && v.e > v.b) break;
+      const a = x.S.getTime() - pre, z = x.E.getTime() + post, nx = [];
+      for (const [pb, pe] of pieces) {
+        if (pb < z && a < pe) { if (pb < a) nx.push([pb, a]); if (pe > z) nx.push([z, pe]); }
+        else nx.push([pb, pe]);
+      }
+      pieces = nx;
+    }
+    let best = null;
+    for (const p of pieces) if (!best || p[1] - p[0] >= best[1] - best[0]) best = p;
+    if (best) { v.b = best[0]; v.e = v.main ? Math.min(best[1], best[0] + need) : best[1]; }
+    if (best && v.e - v.b >= 30 * M) out.push(v);
+    else if (v.main && !gaps.some(g => Math.abs(g.b - ob) < 12 * H)) gaps.push({ k: 'gap', b: ob, e: ob, txt: 'No time to sleep before your next shift' });
+  }
+  for (const v of out) v.short = v.main && v.e - v.b < need - 30 * M;
+  return out.concat(gaps).sort((a, b) => a.b - b.b);
+}
+function nextMainSleep(n) {
+  const t = n.getTime();
+  const p = plan().filter(v => (v.main || v.k === 'rec') && v.e > t);
+  const inSleep = p.find(v => v.b <= t);
+  if (inSleep) return { now: inSleep };
+  const cand = p.map(v => ({ b: v.b, from: 'plan' }));
+  const list = active(), cm = st.set.commute * M, need = st.set.sleep * H;
+  const free = bed => !list.some(x => bed < x.E.getTime() + cm && x.S.getTime() - cm < bed + need) && !p.some(v => bed < v.e && v.b < bed + need);
+  for (let i = 0; i < 14; i++) {
+    const bed = at(addD(n, i), bedT()).getTime();
+    if (bed + M <= t || !free(bed)) continue; // the whole bedtime minute still counts as tonight
+    cand.push({ b: bed, from: 'bed' });
+  }
+  cand.sort((a, b) => a.b - b.b);
+  if (cand.length) return cand[0];
+  let bed = at(n, bedT()).getTime();
+  if (bed + M <= t) bed = at(addD(n, 1), bedT()).getTime();
+  return { b: bed, from: 'bed' };
+}
+/* ---------- US holidays (the six major ones), worked out per year ---------- */
+const HOLN = ["New Year's Day", 'Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving', 'Christmas Day'];
+function nthDow(y, mo, dow, nth) { // nth = 1..4 counts from the start of the month; -1 is the last one
+  if (nth > 0) { const f = new Date(y, mo, 1).getDay(); return 1 + ((dow - f + 7) % 7) + (nth - 1) * 7; }
+  const l = new Date(y, mo + 1, 0); return l.getDate() - ((l.getDay() - dow + 7) % 7);
+}
+const holMemo = {};
+function holidays(y) {
+  if (holMemo[y]) return holMemo[y];
+  const k = (mo, d) => `${y}-${pad(mo + 1)}-${pad(d)}`;
+  return holMemo[y] = { [k(0, 1)]: HOLN[0], [k(4, nthDow(y, 4, 1, -1))]: HOLN[1], [k(6, 4)]: HOLN[2], [k(8, nthDow(y, 8, 1, 1))]: HOLN[3], [k(10, nthDow(y, 10, 4, 4))]: HOLN[4], [k(11, 25)]: HOLN[5] };
+}
+const holName = k => st.set.track.hol ? holidays(+k.slice(0, 4))[k] || '' : '';
+
+/* ---------- icons ---------- */
+const IC = {
+  cup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9ZM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></svg>',
+  drop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Z"/></svg>',
+  bed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/></svg>'
+};
+
+/* ---------- views ---------- */
+function ring(p, big, small) {
+  const c = 2 * Math.PI * 52;
+  return `<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/><circle class="prg" cx="60" cy="60" r="52" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - clamp(p, 0, 1))).toFixed(1)}" transform="rotate(-90 60 60)" ${p <= 0 ? 'stroke-opacity="0"' : ''}/></svg><div class="mid"><b>${big}</b><span>${small}</span></div></div>`;
+}
+const needSetup = () => !st.set.setup && !st.shifts.length;
+const ONB = () => ui.setup || (ui.setup = { s: '19:00', e: '07:00', cm: String(DEF.set.commute), brk: String(DEF.set.brk), date: '' });
+function vSetup() {
+  const f = ONB();
+  const fld = (id, label, inner) => `<label class="f"><span>${label}</span>${inner}</label>`;
+  return `<section class="card"><h2>Welcome to Nightside</h2>
+  <p class="small muted" style="margin:0 0 12px">A few quick answers set up your sleep plan and hours. You can change every one later in Settings. Everything stays on this device.</p>
+  <div class="grid2">${fld('fr_s', 'Shift starts', `<input type="time" id="fr_s" value="${esc(f.s)}">`)}${fld('fr_e', 'Shift ends', `<input type="time" id="fr_e" value="${esc(f.e)}">`)}
+  ${fld('fr_cm', 'Drive each way (minutes)', `<input type="number" id="fr_cm" inputmode="numeric" min="0" max="240" step="5" value="${esc(f.cm)}">`)}${fld('fr_brk', 'Unpaid break (minutes)', `<input type="number" id="fr_brk" inputmode="numeric" min="0" max="120" step="5" value="${esc(f.brk)}">`)}</div>
+  ${fld('fr_date', 'Your next shift date (optional)', `<input type="date" id="fr_date" value="${esc(f.date)}">`)}
+  <div class="row"><button class="btn pri" data-a="setupDone">Start</button><button class="btn" data-a="setupSkip">Skip, use the defaults</button></div>
+  <p class="note">Already use Nightside on another device? <a href="#prefs">Restore a backup in Settings</a>.</p></section>`;
+}
+function phase(n) {
+  const list = active();
+  if (!list.length) return { k: 'none' };
+  const act = list.find(x => x.S <= n && n < x.E);
+  if (act) return { k: 'during', x: act };
+  const ended = list.filter(x => x.E <= n).reduce((m, x) => !m || x.E > m.E ? x : m, null);
+  const nxt = list.find(x => x.S > n);
+  if (ended && n - ended.E < 2 * H && !(nxt && nxt.S - n <= 2 * H)) return { k: 'after', x: ended };
+  if (!nxt) return { k: 'none', last: ended };
+  return { k: nxt.S - n <= 18 * H ? 'before' : 'off', x: nxt };
+}
+function lastCaf(n) {
+  const ns = nextMainSleep(n);
+  return ns.now ? null : { t: ns.b - st.set.cafGap * H, ns };
+}
+function backupDue(n) {
+  const s = st.set, a = s.setup ? (s.bk || s.born) : '';
+  if (!a || !dateOnly(a)) return null;
+  const d = dayN(P(a), n);
+  return d >= 14 ? { days: d, never: !s.bk } : null;
+}
+function lateRow(x) {
+  return `<div class="row" style="margin-top:10px"><span class="small muted">Stayed late?</span>${[15, 30, 60].map(m => `<button class="chip" data-a="late" data-m="${m}" data-id="${esc(x.id)}">+${m} min</button>`).join('')}</div>`;
+}
+function planNowLine(n) {
+  const t = n.getTime(), p = plan().filter(v => v.k !== 'gap');
+  const cur = p.find(v => v.b <= t && t < v.e);
+  if (cur) return `<p class="muted small">Planned now: ${esc(cur.txt.toLowerCase())} until ${ft(cur.e)}.</p>`;
+  const nx = p.find(v => v.b > t && v.b - t < 24 * H);
+  return nx ? `<p class="muted small">Next in your plan: ${esc(nx.txt.toLowerCase())}, ${relw(new Date(nx.b))}${ft(nx.b)}–${ft(nx.e)}.</p>` : '';
+}
+function vTonight() {
+  const n = now(), s = st.set, ph = phase(n), x = ph.x;
+  let hero;
+  if (ph.k === 'none') {
+    hero = !active().length
+      ? `<div class="card empty"><p class="big"><b>Add your shifts to start.</b></p><p class="muted">Nightside counts down your shift, plans your sleep around it and keeps your hours. Nothing leaves this device.</p><div class="row" style="justify-content:center"><button class="btn pri" data-a="quick" data-p="0">Add a ${esc(s.presets[0].n.toLowerCase())} shift today</button><a class="btn" href="#shifts" data-a="fillmode">Fill my schedule</a></div></div>`
+      : `<div class="card empty"><p><b>No upcoming shifts.</b></p><p class="muted">Your last shift ended ${rel(ph.last.E).toLowerCase()} at ${ft(ph.last.E)}.</p><a class="btn pri" href="#shifts">Add shifts</a></div>`;
+  } else if (ph.k === 'during') {
+    const p = (n - x.S) / (x.E - x.S), lc = lastCaf(n);
+    const step = lc && lc.t > n.getTime() && lc.t < x.E.getTime() ? `Last caffeine by <b class="num">${ft(lc.t)}</b> (in ${fdur(lc.t - n.getTime())}).` : `Shift ends at <b class="num">${ft(x.E)}</b>, then a ${s.commute} min drive home.`;
+    hero = `<div class="card"><div class="hero">${ring(p, fdur(x.E - n), 'left')}<div><p class="big">On shift${x.t ? ' · ' + esc(x.t) : ''}</p><p class="num">${span(x.S, x.E)}</p><p class="muted small num">${Math.floor(p * 100)}% done · ${fdur(n - x.S)} in</p></div></div><p class="small" style="margin:12px 0 0"><b>Next:</b> ${step}</p>${lateRow(x)}</div>`;
+  } else if (ph.k === 'after') {
+    const ns = nextMainSleep(n);
+    hero = `<div class="card"><h2><span class="t">${IC.bed}Heading home</span><span class="muted small num">ended ${ft(x.E)}</span></h2><p class="big" style="margin:0 0 6px">Shift done.</p>
+    <ul class="small" style="margin:0 0 6px;padding-left:18px"><li>Feeling drowsy? Nap before you drive, or get a ride. If you are too drowsy to drive, don't.</li><li>Sunglasses help on a bright morning drive, and a dark room helps you sleep after.</li></ul>
+    ${ns.now ? `<p class="muted small">Planned sleep until ${ft(ns.now.e)}.</p>` : `<p class="muted small">Next sleep in your plan: ${relw(new Date(ns.b))}${ft(ns.b)}.</p>`}${lateRow(x)}</div>`;
+  } else if (ph.k === 'before') {
+    const until = x.S - n, soon = until <= s.soon * H, lv = new Date(x.S.getTime() - (s.arrive + s.commute) * M), lc = lastCaf(n);
+    const pe = active().reduce((m, z) => z.E <= n && (m === null || z.E > m) ? z.E : m, null); // latest finish, even if a shift is nested in another
+    const p = pe ? (n - pe) / (x.S - pe) : 0;
+    hero = `<div class="card"><div class="hero">${ring(p, fdur(until), soon ? 'until start' : 'until shift')}<div><p class="big">${lv > n ? `Leave by <span class="num">${ft(lv)}</span>` : soon ? 'Time to head in' : 'Shift starts soon'}</p><p class="num">${rel(x.S)}, ${span(x.S, x.E)}${x.t ? ' · ' + esc(x.t) : ''}</p><p class="muted small">${s.commute} min drive, ${s.arrive} min early.${lc && lc.t > n.getTime() ? ` Last caffeine by ${ft(lc.t)}.` : ''}</p>${planNowLine(n)}</div></div></div>`;
+  } else {
+    const ns = nextMainSleep(n), pe = ph.x;
+    hero = `<div class="card"><h2><span class="t">${IC.bed}Day off</span></h2><p class="big" style="margin:0 0 4px">Next shift: ${rel(pe.S)}</p><p class="num" style="margin:0 0 8px">${span(pe.S, pe.E)}${pe.t ? ' · ' + esc(pe.t) : ''}</p>
+    <p class="small" style="margin:0">${ns.now ? `Planned sleep until ${ft(ns.now.e)}.` : `Next sleep: <b class="num">${relw(new Date(ns.b))}${ft(ns.b)}</b>${ns.from === 'bed' ? ' (your usual bedtime)' : ''}.`}</p></div>`;
+  }
+  const bd = backupDue(n);
+  const rem = bd ? `<div class="card" role="status"><p class="small" style="margin:0">${bd.never ? 'You have not copied a backup yet.' : `It has been ${bd.days} days since your last backup.`} Your data lives only on this device. <a href="#prefs">Copy a backup in Settings</a>.</p></div>` : '';
+  return rem + hero + cafCard(n) + waterCard(n);
+}
+function cafStart(n) {
+  const t = n.getTime(), s = st.set, act = active().find(x => x.S <= n && n < x.E);
+  let w = -Infinity, wb = 0;
+  for (const v of plan()) if (v.main && v.k === 'sleep' && v.e <= t && v.e > w) { w = v.e; wb = v.b; } // when the last planned sleep ended (and began)
+  if (!(w > t - 24 * H)) { w = -Infinity; for (let i = 0; i >= -2; i--) { const c = at(addD(n, i), bedT()).getTime() + s.sleep * H; if (c <= t && c > w) { w = c; wb = c - s.sleep * H; } } }
+  const first = st.logs.reduce((m, l) => l.k === 'c' && l.at > wb && l.at <= t && l.at < m ? l.at : m, Infinity);
+  if (first < w) w = first; // coffee logged during the planned sleep still counts
+  if (act && !(w > t - 24 * H && w <= act.S.getTime())) w = act.S.getTime(); // on shift: from the shift start when there is no wake-up before it
+  return clamp(w, t - 24 * H, t);
+}
+function cafCard(n) {
+  const t = n.getTime(), s = st.set, cs = cafStart(n);
+  const logs = st.logs.filter(l => l.k === 'c' && l.at >= cs && l.at <= t).sort((a, b) => b.at - a.at);
+  const total = logs.reduce((a, l) => a + l.mg, 0);
+  const pct = s.caf ? total / s.caf * 100 : 0;
+  const ns = nextMainSleep(n);
+  let call;
+  if (ns.now) call = `You're in a planned sleep window until ${ft(ns.now.e)}. Caffeine now may cut into it.`;
+  else {
+    const lc = ns.b - s.cafGap * H, sleepTxt = ns.from === 'bed' ? 'usual bedtime' : 'planned sleep', when = relw(new Date(ns.b)) + ft(ns.b);
+    call = lc > t
+      ? `Last call for caffeine: <b class="num">${ft(lc)}</b> <span class="muted">(in ${fdur(lc - t)}), ${s.cafGap} h before your ${sleepTxt}, ${when}.</span>`
+      : `<span class="muted">Your ${sleepTxt} starts ${when}, so caffeine from here on may cut into it.</span>`;
+  }
+  return `<section class="card" aria-label="Caffeine"><h2><span class="t">${IC.cup}Caffeine since ${relw(new Date(cs))}${ft(cs)}</span><span class="sl"><span class="muted small num">limit ${s.caf} mg</span><button class="ib sm" data-a="cafInfo" aria-expanded="${ui.cafInfo}" aria-controls="cafnote" aria-label="About the caffeine numbers">i</button></span></h2>
+  <div class="kpi">${total} <small>mg</small></div>
+  <div class="meter${total > s.caf ? ' over' : ''}"><i style="width:${clamp(pct, 0, 100)}%"></i></div>
+  ${total > s.caf ? `<p class="small bad" style="margin:0 0 8px">Over the limit you set.</p>` : ''}
+  <p class="small" style="margin:0 0 10px">${call}</p>
+  <div class="row">${drinks().map((d, i) => `<button class="chip" data-a="caf" data-i="${i}">${esc(d.n)} <span class="muted">+${d.mg}</span></button>`).join('')}<button class="chip" data-a="cafOther" aria-expanded="${ui.cafOpen}">Other</button></div>
+  <div class="inline" style="margin-top:8px" ${ui.cafOpen ? '' : 'hidden'}><input id="cafmg" type="number" inputmode="numeric" min="1" max="1000" placeholder="mg, from the label" value="${esc(ui.cafDraft)}"><button class="btn pri" data-a="cafAdd">Add</button></div>
+  ${logs.length ? `<ul class="list" style="margin-top:10px">${logs.map(l => `<li><span class="num">${ft(l.at)} · ${l.mg} mg${l.n ? ' · ' + esc(l.n) : ''}</span><button class="x" aria-label="Remove ${l.mg} mg at ${ft(l.at)}" data-a="rmlog" data-id="${esc(l.id)}">×</button></li>`).join('')}</ul>` : ''}
+  <p class="note" id="cafnote" ${ui.cafInfo ? '' : 'hidden'}>Counted from when your last planned sleep ended, or from the start of your shift. Amounts are typical figures; check your drink's label. Energy drinks vary too much to guess. ${s.cafGap === 6 ? 'Last call is 6 h before sleep: Drake et al. 2013 found 400 mg of caffeine 6 h before bed still cut sleep.' : `Last call is the ${s.cafGap} h you set (the 6 h default comes from Drake et al. 2013).`} Set your own limit in Settings: the FDA cites 400 mg a day for most healthy adults, and less is advised in pregnancy, so ask your clinician.</p></section>`;
+}
+function waterCard(n) {
+  const t = n.getTime(), g = st.set.water;
+  const c = st.logs.filter(l => l.k === 'w' && l.at > t - 24 * H && l.at <= t).length;
+  return `<section class="card" aria-label="Water"><h2><span class="t">${IC.drop}Water, last 24 h</span><span class="muted small num">${c} of ${g} cups</span></h2>
+  <div class="cups" aria-hidden="true">${Array.from({ length: Math.max(g, c) }, (_, i) => `<i class="${i < c ? 'f' : ''}"></i>`).join('')}</div>
+  <div class="row"><button class="btn pri" data-a="water">+ 1 cup</button><button class="btn" data-a="waterUndo" ${c ? '' : 'disabled'}>Undo</button></div></section>`;
+}
+function vSleep() {
+  const n = now(), t = n.getTime(), list = active(), p = plan(), d0 = day0(n);
+  if (!list.length) return `<div class="card empty"><p><b>Your sleep plan builds itself from your shifts.</b></p><p class="muted">Add your next few shifts and Nightside lays out when to sleep, nap and stop caffeine.</p><a class="btn pri" href="#shifts">Add shifts</a></div>` + sleepNotes();
+  const cafs = p.filter(v => v.main || v.k === 'rec').map(v => ({ k: 'caf', b: v.b - st.set.cafGap * H }));
+  let html = `<div class="card"><div class="legend"><span><i style="background:var(--shift)"></i>Shift</span><span><i style="background:var(--slp)"></i>Sleep</span><span><i style="background:var(--nap)"></i>Nap</span><span><i style="background:var(--ink);width:3px"></i>Caffeine last call</span></div>`;
+  for (let i = 0; i < 7; i++) {
+    const a = addD(d0, i), b = addD(d0, i + 1), A = a.getTime(), B = b.getTime(), W = B - A;
+    const pos = (x, y) => { const l = (Math.max(x, A) - A) / W * 100, r = (Math.min(y, B) - A) / W * 100; return `left:${l.toFixed(2)}%;width:${Math.max(r - l, .6).toFixed(2)}%`; };
+    const segs = [];
+    const items = [];
+    for (const x of list) if (x.S < b && a < x.E) { segs.push(`<i class="w" style="${pos(x.S.getTime(), x.E.getTime())}"></i>`); if (x.S >= a) items.push({ b: x.S.getTime(), h: `<li><span class="dot" style="background:var(--shift)"></span><span><b>Shift</b> ${span(x.S, x.E)}${x.t ? ' · ' + esc(x.t) : ''}</span></li>` }); }
+    for (const v of p) if (v.k === 'gap') {
+      if (v.b >= A && v.b < B) items.push({ b: v.b, h: `<li class="warn"><span class="dot" style="background:var(--bad)"></span><span>${esc(v.txt)}</span></li>` });
+    } else if (v.b < B && A < v.e) {
+      segs.push(`<i class="${v.k === 'nap' ? 'n' : v.k === 'rec' ? 'r' : 's'}" style="${pos(v.b, v.e)}"></i>`);
+      if (v.b >= A) items.push({ b: v.b, h: `<li><span class="dot" style="background:var(${v.k === 'nap' ? '--nap' : '--slp'})"></span><span><b>${esc(v.txt)}</b> ${span(v.b, v.e)} · ${fdur(v.e - v.b)}${v.k === 'rec' ? ' · If you feel too sleepy to drive or stay awake safely, nap longer or get a ride.' : ''}${v.short ? ` <span class="warn">· shorter than your ${st.set.sleep} h; a nap before your next shift can help</span>` : ''}</span></li>` });
+    }
+    for (const c of cafs) if (c.b >= A && c.b < B) { segs.push(`<i class="c" style="left:${((c.b - A) / W * 100).toFixed(2)}%"></i>`); items.push({ b: c.b, h: `<li><span class="dot" style="background:var(--ink);width:4px"></span><span>Caffeine last call ${ft(c.b)}</span></li>` }); }
+    if (i === 0) segs.push(`<i class="now" style="left:${((t - A) / W * 100).toFixed(2)}%" title="Now"></i>`);
+    items.sort((x, y) => x.b - y.b);
+    const busy = segs.length > (i === 0 ? 1 : 0);
+    html += `<div class="day"><h3><span>${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : fday(a)}</span><span class="muted small">${i < 2 ? fday(a) : ''}</span></h3>
+    <div class="tl" role="img" aria-label="Timeline for ${fday(a)}">${segs.join('')}</div>
+    <div class="ticks" aria-hidden="true">${[0, 6, 12, 18, 24].map(h => { const pc = (new Date(a.getFullYear(), a.getMonth(), a.getDate(), h).getTime() - A) / W * 100; return `<span style="left:${pc.toFixed(2)}%;transform:translateX(${h === 0 ? '0' : h === 24 ? '-100%' : '-50%'})">${fshort(pad(h % 24) + ':00')}</span>`; }).join('')}</div>
+    <ul class="ev">${items.map(x => x.h).join('') || `<li class="muted">${busy ? 'Continues from the day before.' : `Off. Usual bedtime ${ft(at(a, bedT()))}.`}</li>`}</ul></div>`;
+  }
+  return html + `</div>` + sleepNotes();
+}
+function sleepNotes() {
+  const s = st.set;
+  return `<section class="card"><h2><span class="t">${IC.bed}How the plan works</span></h2>
+  <ul class="small" style="margin:0;padding-left:18px">
+  <li>You arrive ${s.arrive} min before each shift starts. The plan counts that, plus your ${s.commute} min drive and 30 min to get ready.</li>
+  <li>Between nights: sleep starts ${s.commute + s.wind} min after the shift ends (your ${s.commute} min drive plus ${s.wind} min to wind down), up to ${s.sleep} h, and ends at least ${s.commute + 60 + s.arrive} min before the next shift.</li>
+  <li>${s.nap ? `Before the first night of a run: a ${s.nap}-minute nap that ends ${s.arrive + s.commute + 30} min before the shift starts (30 min before you leave).` : 'No pre-shift nap (set to 0 in Settings, Advanced timing).'}</li>
+  <li>After your last night: one full sleep of up to ${s.sleep} h, starting ${s.commute + s.wind} min after the shift ends. Days off stay on the night schedule; nothing switches you back to days.</li>
+  <li>Before a day shift: ${s.sleep} h ending ${s.commute + s.dayBuf + s.arrive} min before the start.</li>
+  <li>Caffeine last call is ${s.cafGap} h before each main sleep. Naps get no cutoff.</li></ul>
+  <p class="note">These are general wellness suggestions worked out from your shift times, not medical advice. Adjust the inputs in Settings. NIOSH's free training for nurses covers why sleep comes first, making the room dark and quiet, and drowsy driving after nights: <a href="https://www.cdc.gov/niosh/docs/2015-115/" target="_blank" rel="noopener">NIOSH Training for Nurses on Shift Work and Long Work Hours</a>. Caffeine timing: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807/" target="_blank" rel="noopener">Drake et al., J Clin Sleep Med 2013</a>. If you are too drowsy to drive, don't.</p></section>`;
+}
+
+function totals(a, b) {
+  let ms = 0, c = 0, ov = false, mx = -Infinity, oc = 0;
+  const brk = st.set.brk * M;
+  for (const x of active()) if (x.S >= a && x.S < b) {
+    if (isCall(x)) { oc++; continue; } // on-call time is planned around but not counted as worked
+    if (x.S.getTime() < mx) ov = true;
+    mx = Math.max(mx, x.E.getTime()); ms += Math.max(0, x.E - x.S - brk); c++;
+  }
+  return { ms, c, ov, oc };
+}
+/* ---------- tracked dates: paydays, time off, due dates, deadlines, rest warnings ---------- */
+function isPay(k) {
+  const T = st.set.track, a = T.pay && st.set.payday ? P(st.set.payday) : null, d = P(k);
+  if (!a || !d) return false;
+  const n = st.set.payEvery;
+  return ((dayN(a, d) % n) + n) % n === 0;
+}
+function nextPay(n) {
+  const T = st.set.track, a = T.pay && st.set.payday ? P(st.set.payday) : null;
+  if (!a) return null;
+  const e = st.set.payEvery, r = ((dayN(a, n) % e) + e) % e, until = r ? e - r : 0;
+  return { d: addD(day0(n), until), until };
+}
+function markIdx() {
+  const T = st.set.track, o = { off: {}, due: {}, dead: {} };
+  for (const m of st.marks) {
+    if (!T[m.k]) continue;
+    if (m.k === 'off') { const a = P(m.d), z = dayN(a, P(m.e)); for (let i = 0; i <= z && i < 60; i++) { const k = dk(addD(a, i)); o.off[k] = o.off[k] || m; } }
+    else (o[m.k][m.d] = o[m.k][m.d] || []).push(m);
+  }
+  return o;
+}
+function restWarn(n) {
+  const out = { lines: [], cells: new Set() };
+  if (!st.set.track.rest) return out;
+  const gap = 24 * H, t = n.getTime(); // a run of nights: the next one starts within 24 h of the last ending
+  const list = active().filter(x => x.S.getTime() < t + 28 * D && x.E.getTime() > t - 7 * D);
+  const fut = x => x.E.getTime() > t;
+  let run = [];
+  const flush = () => {
+    if (run.length >= 4 && run.some(fut)) { out.lines.push(`${run.length} night shifts in a row, ${fday(run[0].S)} to ${fday(run[run.length - 1].S)}`); run.forEach(x => out.cells.add(dk(x.S))); }
+    run = [];
+  };
+  for (const x of list) {
+    if (!isNight(x)) { flush(); continue; }
+    const last = run[run.length - 1];
+    if (last && x.S - last.E < gap) run.push(x); else { flush(); run = [x]; }
+  }
+  flush();
+  for (let i = 1; i < list.length; i++) {
+    const a = list[i - 1], b = list[i], g = b.S - a.E;
+    if (g >= 0 && g < 11 * H && fut(b)) { out.lines.push(`Only ${fdur(g)} between the ${fday(a.S)} and ${fday(b.S)} shifts`); out.cells.add(dk(a.S)); out.cells.add(dk(b.S)); }
+  }
+  const work = list.filter(x => !isCall(x));
+  let worst = null;
+  for (const a of work) {
+    const win = work.filter(x => x.S >= a.S && x.S.getTime() < a.S.getTime() + 7 * D);
+    const ms = win.reduce((q, x) => q + (x.E - x.S), 0);
+    if (ms > 60 * H && win.some(fut)) { win.forEach(x => out.cells.add(dk(x.S))); if (!worst || ms > worst.ms) worst = { ms, S: a.S }; }
+  }
+  if (worst) out.lines.push(`${Math.round(worst.ms / H * 10) / 10} h scheduled in 7 days from ${fday(worst.S)}`);
+  out.lines = out.lines.slice(0, 6);
+  return out;
+}
+const tagBdg = x => tg(x).filter(g => g !== 'cx').map(g => `<span class="bdg">${TAGS.find(t => t[0] === g)[2]}</span>`).join('');
+const whenN = g => g === 0 ? 'today' : g === 1 ? 'tomorrow' : `in ${g} days`;
+const mrange = m => m.k === 'off' && m.e !== m.d ? `${fday(P(m.d))} to ${fday(P(m.e))}` : fday(P(m.d));
+function comingNotes(n) {
+  const T = st.set.track, items = [], warns = [];
+  const pn = nextPay(n);
+  if (pn && pn.until <= 14) items.push({ o: pn.until, h: `<li><span><b class="g pay">$</b> <b>Payday</b> ${fday(pn.d)} <span class="muted">(${whenN(pn.until)})</span></span></li>` });
+  for (const m of st.marks) {
+    if (!T[m.k]) continue;
+    const g = dayN(n, P(m.d)), ge = m.k === 'off' ? dayN(n, P(m.e)) : g;
+    if (ge < 0) continue;
+    if (m.k === 'off' && g <= 60) items.push({ o: Math.max(g, 0), h: `<li><span><b class="g off">OFF</b> <b>${esc(m.t)}</b> ${mrange(m)} <span class="muted">(${g <= 0 ? 'now' : whenN(g)})</span></span></li>` });
+    else if (m.k === 'due' && g <= 60) items.push({ o: g, h: `<li><span><b class="g due">!</b> <b>${esc(m.t)}</b> ${fday(P(m.d))} <span class="muted">(${whenN(g)})</span></span></li>` });
+    else if (m.k === 'dead' && g <= 21) items.push({ o: g, h: `<li><span><b class="g dead">&#9670;</b> <b>${esc(m.t)}</b> ${fday(P(m.d))} <span class="muted">(${whenN(g)})</span></span></li>` });
+  }
+  if (T.hol) for (let i = 0; i <= 14; i++) { const d = addD(day0(n), i), nm = holidays(d.getFullYear())[dk(d)]; if (nm) items.push({ o: i, h: `<li><span><b class="g hol">&#9733;</b> <b>${esc(nm)}</b> ${fday(d)} <span class="muted">(${whenN(i)})</span></span></li>` }); }
+  items.sort((a, b) => a.o - b.o);
+  if (T.off) {
+    const mi = markIdx(), hit = [];
+    for (const x of active()) if (x.E > n && mi.off[dk(x.S)] && !hit.includes(dk(x.S))) hit.push(dk(x.S));
+    for (const k of hit.slice(0, 3)) warns.push(`Shift on a day you marked off: ${fday(P(k))}`);
+  }
+  for (const l of restWarn(n).lines) warns.push(l);
+  return items.map(i => i.h).join('') + warns.map(w => `<li class="warn"><span><b class="g warn">&#9650;</b> ${esc(w)}</span></li>`).join('');
+}
+const REST_NOTE = `General guidance, not your hospital's policy. ANA (2014): no more than 12 h in 24 and 60 h in 7 days; ANA 2026 statement: no more than 3 consecutive 12-h shifts, 10 to 12 h between shifts.`;
+function vShifts() {
+  const n = now(), s = st.set, T = s.track;
+  if (!ui.ym) ui.ym = dk(n).slice(0, 7);
+  const [y, m] = ui.ym.split('-').map(Number);
+  const first = new Date(y, m - 1, 1), last = new Date(y, m, 0);
+  const off = (first.getDay() - s.week + 7) % 7;
+  const start = addD(first, -off);
+  const weeks = Math.ceil((off + last.getDate()) / 7);
+  const byDay = {};
+  for (const x of shifts()) (byDay[dk(x.S)] = byDay[dk(x.S)] || []).push(x);
+  const todayK = dk(n), mi = markIdx(), rw = restWarn(n);
+  let cal = `<div class="cal">${Array.from({ length: 7 }, (_, i) => `<div class="dh">${DOW[(i + s.week) % 7]}</div>`).join('')}`;
+  for (let i = 0; i < weeks * 7; i++) {
+    const d = addD(start, i), k = dk(d), xs = byDay[k] || [];
+    const night = xs.some(isNight);
+    const hn = holName(k), pay = isPay(k), om = mi.off[k], dues = mi.due[k] || [], deads = mi.dead[k] || [], wn = rw.cells.has(k);
+    const lab = xs.map(x => { const c = tg(x).filter(g => g !== 'cx').map(g => TAGS.find(t => t[0] === g)[2].replace('ON CALL', 'CALL')).join(' '), l = esc(x.t ? x.t : fshort(x.s.slice(11))) + (c ? ' ' + c : ''); return isCx(x) ? `<s>${l}</s>` : l; }).join(' ');
+    const gl = [hn ? '<b class="g hol">&#9733;</b>' : '', om ? `<b class="g off">${OFFS[om.t]}</b>` : '', pay ? '<b class="g pay">$</b>' : '', dues.length ? '<b class="g due">!</b>' : '', deads.length ? '<b class="g dead">&#9670;</b>' : '', wn ? '<b class="g warn">&#9650;</b>' : ''].filter(Boolean).join('');
+    const aria = `${fday(d)}${xs.length ? ', ' + xs.map(x => span(x.S, x.E) + (isCx(x) ? ' called off' : '') + (isCall(x) ? ' on call' : '') + (tg(x).includes('chg') ? ' charge' : '') + (tg(x).includes('ot') ? ' overtime' : '') + (tg(x).includes('hol') ? ' holiday' : '')).join(', ') : ', no shift'}${hn ? ', holiday: ' + hn : ''}${pay ? ', payday' : ''}${om ? ', time off: ' + om.t : ''}${dues.length ? ', due: ' + dues.map(z => z.t).join(', ') : ''}${deads.length ? ', schedule deadline: ' + deads.map(z => z.t).join(', ') : ''}${wn ? ', rest warning' : ''}`;
+    cal += `<button data-a="day" data-d="${k}" class="${d.getMonth() !== m - 1 ? 'out ' : ''}${k === todayK ? 'today ' : ''}${xs.length ? 'has ' : ''}${pay ? 'pay ' : ''}${hn ? 'hol ' : ''}${om ? 'off ' : ''}${night ? 'night' : ''}" aria-label="${esc(aria)}"><span>${d.getDate()}</span>${xs.length ? `<em>${lab}</em>` : ''}${gl ? `<span class="mks" aria-hidden="true">${gl}</span>` : ''}</button>`;
+  }
+  cal += `</div>`;
+  const leg = [T.hol ? '<span><b class="g hol">&#9733;</b>US holiday</span>' : '', T.pay && s.payday ? '<span><b class="g pay">$</b>Payday</span>' : '', T.off ? '<span><i class="hatch"></i>Time off</span>' : '', T.tags ? '<span><b>CHG OT HOL</b> tags, <s>struck</s> called off</span>' : '', T.due ? '<span><b class="g due">!</b>Due date</span>' : '', T.dead ? '<span><b class="g dead">&#9670;</b>Deadline</span>' : '', T.rest ? '<span><b class="g warn">&#9650;</b>Rest warning</span>' : ''].filter(Boolean);
+  const legend = leg.length ? `<div class="legend" style="margin:10px 0 0">${leg.join('')}</div>` : '';
+  const fill = ui.fill ? `<div class="fillbar"><p class="small" style="margin:0 0 8px"><b>Fill mode.</b> Pick a shift, then tap days to add or remove it.</p><div class="row">${s.presets.map((p, i) => `<button class="chip" aria-pressed="${i === ui.fp}" data-a="fp" data-i="${i}">${esc(p.n)} <span class="${i === ui.fp ? '' : 'muted'}">${fshort(p.s)}–${fshort(p.e)}</span></button>`).join('')}<button class="btn pri" data-a="fillDone">Done</button></div></div>` : '';
+  // totals
+  const d0 = day0(n);
+  const ws = addD(d0, -((d0.getDay() - s.week + 7) % 7)), we = addD(ws, 7);
+  const wk = totals(ws, we);
+  let pay = '';
+  if (s.payStart) {
+    const anc = P(s.payStart), diff = Math.round((d0 - anc) / D), k = Math.floor(diff / s.payLen);
+    const ps = addD(anc, k * s.payLen), pe = addD(ps, s.payLen), pt = totals(ps, pe), tgt = s.target * s.payLen / 7;
+    pay = totRow(`Pay period, ${MON[ps.getMonth()]} ${ps.getDate()}–${MON[addD(pe, -1).getMonth()]} ${addD(pe, -1).getDate()}`, pt, tgt);
+  } else pay = `<p class="small muted" style="margin:0">Set your pay period start in <a href="#prefs">Settings</a> to see pay-period hours.</p>`;
+  const mt = totals(first, new Date(y, m, 1));
+  const upcoming = shifts().filter(x => x.E > n).slice(0, 8);
+  const notes = comingNotes(n);
+  const rows = upcoming.map(x => { const cx = isCx(x); return `<li><span>${cx ? '<s>' : ''}<b>${rel(x.S)}</b> <span class="num">${span(x.S, x.E)}</span>${x.t ? ' · ' + esc(x.t) : ''}${cx ? '</s>' : ''} ${tagBdg(x)}<br><span class="muted small">${cx ? 'Called off' : isCall(x) ? fh(x.E - x.S) + ' · not counted' : fh(Math.max(0, x.E - x.S - s.brk * M))}${!cx && x.S <= n ? ' · on now' : ''}</span></span><button class="btn" data-a="edit" data-id="${esc(x.id)}">Edit</button></li>`; }).join('');
+  return `<div class="card"><div class="row sp" style="margin-bottom:10px"><button class="ib" data-a="mon" data-n="-1" aria-label="Previous month">‹</button><h2 style="margin:0">${MONL[m - 1]} ${y}</h2><button class="ib" data-a="mon" data-n="1" aria-label="Next month">›</button></div>
+  ${fill}${cal}${legend}
+  <div class="row" style="margin-top:12px">${ui.fill ? '' : `<button class="btn pri" data-a="add">Add shift</button><button class="btn" data-a="fill">Fill schedule</button>`}${ui.ym !== dk(n).slice(0, 7) ? `<button class="btn" data-a="thisMonth">This month</button>` : ''}</div></div>
+  <section class="card"><h2>Hours</h2><div class="tot">
+  ${totRow(`This week, ${MON[ws.getMonth()]} ${ws.getDate()}–${MON[addD(we, -1).getMonth()]} ${addD(we, -1).getDate()}`, wk, s.target)}
+  ${pay}
+  ${totRow(`${MONL[m - 1]}`, mt, 0)}
+  </div><p class="note">Each shift counts toward the day it starts. ${s.brk ? `${s.brk} min of unpaid break is subtracted from each shift.` : 'Breaks are not subtracted; set an unpaid break in Settings if yours is.'}${T.tags ? ' On-call shifts are not counted.' : ''} Check your unit's overtime rules.</p></section>
+  <section class="card"><h2>Coming up</h2>${notes || upcoming.length ? `<ul class="list">${notes}${rows}</ul>` : `<p class="muted" style="margin:0">Nothing scheduled. Tap a day or use Fill schedule.</p>`}${T.rest && rw.lines.length ? `<p class="note">${esc(REST_NOTE)}</p>` : ''}</section>
+  ${marksCard(n)}`;
+}
+function marksCard(n) {
+  const T = st.set.track;
+  if (!T.off && !T.due && !T.dead) return '';
+  const today = day0(n);
+  const all = st.marks.filter(m => T[m.k] && P(m.e || m.d) >= today).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+  const list = all.slice(0, 40), ico = { off: '<b class="g off">OFF</b>', due: '<b class="g due">!</b>', dead: '<b class="g dead">&#9670;</b>' };
+  return `<section class="card" aria-label="Tracked dates"><h2>Tracked dates</h2>${list.length ? `<ul class="list">${list.map(m => `<li><span>${ico[m.k]} <b>${esc(m.t)}</b> <span class="muted num">${mrange(m)}</span></span><button class="x" data-a="rmMark" data-id="${esc(m.id)}" aria-label="Remove ${esc(m.t)}, ${mrange(m)}">×</button></li>`).join('')}</ul>${all.length > 40 ? `<p class="note">${all.length - 40} more not shown.</p>` : ''}` : '<p class="muted small" style="margin:0 0 8px">Nothing added yet. Time off, due dates and schedule deadlines show on the calendar.</p>'}<div class="row" style="margin-top:10px"><button class="btn" data-a="addMark">Add date</button></div></section>`;
+}
+function totRow(label, t, tgt) {
+  const pct = tgt ? clamp(t.ms / H / tgt * 100, 0, 100) : 0;
+  return `<div><div class="r"><span>${label}</span><b class="num">${fh(t.ms)}</b></div><div class="small muted num">${t.c} shift${t.c === 1 ? '' : 's'}${t.oc ? ` · ${t.oc} on call not counted` : ''}${tgt ? ` · target ${Math.round(tgt * 10) / 10} h` : ''}${tgt && t.ms / H > tgt ? ` · <span class="bad">${fh(t.ms - tgt * H)} over</span>` : ''}</div>${t.ov ? `<div class="small bad">Includes overlapping shifts</div>` : ''}${tgt ? `<div class="meter"><i style="width:${pct}%"></i></div>` : ''}</div>`;
+}
+
+function vPrefs() {
+  const s = st.set;
+  const fld = (id, label, inner) => `<label class="f"><span>${label}</span>${inner}</label>`;
+  const num = (k, label, min, max, step) => fld('s_' + k, label, `<input type="number" id="s_${k}" data-set="${k}" min="${min}" max="${max}" step="${step}" value="${s[k]}" inputmode="decimal">`);
+  return `<section class="card"><h2>Display</h2>
+  ${fld('s_h24', 'Clock', `<select id="s_h24" data-set="h24"><option value="auto" ${s.h24 === null ? 'selected' : ''}>Phone setting</option><option value="12" ${s.h24 === false ? 'selected' : ''}>12-hour (7:30 PM)</option><option value="24" ${s.h24 === true ? 'selected' : ''}>24-hour (19:30)</option></select>`)}
+  <label class="f row sp" style="flex-wrap:nowrap"><span style="margin:0;font-size:16px;color:var(--ink)">Red night-vision mode<br><span class="small muted">All red on black, for a dark unit or bedroom.</span></span><input type="checkbox" id="s_red" data-set="red" ${s.red ? 'checked' : ''} style="width:28px;height:28px;flex:none;accent-color:var(--acc)"></label></section>
+  <section class="card"><h2>Shift presets</h2>
+  ${s.presets.map((p, i) => `<div style="border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px"><div style="display:flex;gap:8px;align-items:flex-end;margin-bottom:8px"><label class="f" style="margin:0;flex:1"><span>Name</span><input type="text" id="p_n${i}" data-pre="${i}" data-k="n" value="${esc(p.n)}" maxlength="16"></label><button class="x" data-a="rmPre" data-i="${i}" aria-label="Remove preset ${esc(p.n)}" ${s.presets.length < 2 ? 'disabled' : ''}>×</button></div><div class="grid2"><label class="f" style="margin:0"><span>Start</span><input type="time" id="p_s${i}" data-pre="${i}" data-k="s" value="${p.s}"></label><label class="f" style="margin:0"><span>End</span><input type="time" id="p_e${i}" data-pre="${i}" data-k="e" value="${p.e}"></label></div></div>`).join('')}
+  <button class="btn" data-a="addPre" ${s.presets.length >= 8 ? 'disabled' : ''}>Add preset</button></section>
+  <section class="card"><h2>Sleep plan</h2><div class="grid2">
+  ${num('sleep', 'Sleep you need (hours)', 4, 12, 0.5)}
+  ${num('commute', 'Drive home (minutes)', 0, 240, 5)}
+  ${fld('s_bed', 'Usual bedtime on days off', `<input type="time" id="s_bed" data-set="bed" value="${s.bed}">`)}
+  ${num('cafGap', 'Caffeine stop before sleep (hours)', 0, 12, 0.5)}
+  ${num('caf', 'Caffeine daily limit (mg)', 0, 2000, 10)}
+  ${num('water', 'Water goal (cups)', 1, 30, 1)}
+  ${num('arrive', 'Arrive before shift (minutes)', 0, 90, 5)}
+  </div>
+  <details id="adv" ${ui.adv ? 'open' : ''} style="margin-top:8px"><summary>Advanced timing</summary><div class="grid2" style="margin-top:8px">
+  ${num('nap', 'Pre-shift nap (minutes, 0 = none)', 0, 180, 5)}
+  ${num('wind', 'Wind down after a shift (minutes)', 0, 120, 5)}
+  ${num('dayBuf', 'Extra time before a day shift (minutes, at least 30)', 30, 180, 5)}
+  ${num('runGap', 'Hours off that end a run of nights', 12, 48, 1)}
+  ${num('soon', '"Shift starts soon" window (hours)', 0.5, 6, 0.5)}
+  ${num('keep', 'Keep caffeine and water logs (days)', 7, 365, 1)}
+  <p class="note" style="grid-column:1/-1;margin:0">Lowering this deletes older logs right away.</p>
+  ${DRINKS.map((d, i) => fld('s_drink' + i, esc(d.n) + ' (mg)', `<input type="number" id="s_drink${i}" data-drink="${i}" min="1" max="1000" step="1" value="${s.drinks[i]}" inputmode="numeric">`)).join('')}
+  </div></details></section>
+  <section class="card"><h2>Hours</h2><div class="grid2">
+  ${fld('s_week', 'Week starts on', `<select id="s_week" data-set="week">${[[0, 'Sunday'], [1, 'Monday'], [6, 'Saturday']].map(([v, l]) => `<option value="${v}" ${s.week === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`)}
+  ${num('target', 'Weekly hours target', 1, 100, 0.5)}
+  ${fld('s_payStart', 'A pay period start date', `<input type="date" id="s_payStart" data-set="payStart" value="${s.payStart}">`)}
+  ${fld('s_payLen', 'Pay period length', `<select id="s_payLen" data-set="payLen"><option value="14" ${s.payLen === 14 ? 'selected' : ''}>2 weeks</option><option value="7" ${s.payLen === 7 ? 'selected' : ''}>1 week</option></select>`)}
+  ${num('brk', 'Unpaid break per shift (minutes)', 0, 120, 5)}
+  </div><p class="note">The unpaid break is subtracted from each counted shift. Leave it at 0 if your hours already exclude it.</p></section>
+  <section class="card"><h2>Track on calendar</h2>
+  <p class="small muted" style="margin:0 0 10px">Switch off anything you do not want. Off: saved items are kept, just hidden.</p>
+  ${[['pay', 'Paydays', 'A green $ on each payday.'], ['off', 'Time off', 'PTO, vacation and requested days off.'], ['tags', 'Shift tags', 'On call, called off, charge, overtime, holiday. Called-off shifts are ignored and on-call shifts are not counted as hours.'], ['due', 'Due dates', 'Licence renewal, BLS, NRP and other renewals.'], ['dead', 'Schedule deadlines', 'When schedule requests are due.'], ['hol', 'US holidays', 'A star on New Year\'s Day, Memorial Day, July 4, Labor Day, Thanksgiving and Christmas.'], ['rest', 'Rest warnings', 'Flags 4+ nights in a row, under 11 h between shifts, or over 60 h in 7 days. ' + REST_NOTE]].map(([k, l, d]) => `<label class="tkrow"><span style="font-size:16px">${l}<br><span class="small muted">${esc(d)}</span></span><input type="checkbox" id="t_${k}" data-trk="${k}" ${s.track[k] ? 'checked' : ''}></label>`).join('')}
+  ${s.track.pay ? `<div class="grid2">${fld('s_payday', 'A payday date', `<input type="date" id="s_payday" data-set="payday" value="${esc(s.payday)}">`)}${fld('s_payEvery', 'Paid every', `<select id="s_payEvery" data-set="payEvery"><option value="14" ${s.payEvery === 14 ? 'selected' : ''}>2 weeks</option><option value="7" ${s.payEvery === 7 ? 'selected' : ''}>1 week</option></select>`)}</div><p class="note" style="margin:0">Nothing shows until you enter one payday; the rest follow from it.</p>` : ''}</section>
+  <section class="card"><h2>Backup and restore</h2>
+  <p class="small muted" style="margin:0 0 10px">Your data lives only in this browser on this device. Copy a backup now and then, and paste it here to move to a new phone or browser.</p>
+  <p class="small" id="bkWhen" style="margin:0 0 10px">${s.bk ? `Last backed up: ${fday(P(s.bk))} (${dayN(P(s.bk), now())} days ago).` : 'Not backed up yet.'}</p>
+  <div class="row"><button class="btn" data-a="backup">Copy backup</button></div>
+  <textarea id="bk" aria-label="Backup text" placeholder="Paste a backup here to restore" style="margin-top:10px"></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn" data-a="restore" id="restoreBtn">Restore from pasted backup</button></div></section>
+  <section class="card"><h2>Reset</h2><button class="btn dng" data-a="wipe" id="wipeBtn">Delete all Nightside data on this device</button></section>
+  <section class="card"><h2>About</h2><p class="small" style="margin:0 0 8px">Nightside is a personal planner for night-shift nurses. It gives no clinical or dosing guidance and does not replace your judgment or your unit's policies. It stores nothing about patients, makes no accounts and sends nothing anywhere.</p>
+  <p class="small muted" style="margin:0">Sources: <a href="https://www.cdc.gov/niosh/docs/2015-115/" target="_blank" rel="noopener">NIOSH Training for Nurses on Shift Work and Long Work Hours (2015-115)</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807/" target="_blank" rel="noopener">Drake et al., caffeine 0, 3 or 6 hours before bed (2013)</a> · <a href="https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much" target="_blank" rel="noopener">FDA, Spilling the Beans</a></p></section>`;
+}
+
+/* ---------- sheet (add / edit shift) ---------- */
+let dr = null, opener = '', pendingFocus = '', lastBtn = null;
+const selOf = b => {
+  if (!b || !b.dataset || !b.dataset.a) return '';
+  const q = v => String(v).replace(/["\\]/g, '');
+  return `[data-a="${q(b.dataset.a)}"]` + (b.dataset.d ? `[data-d="${q(b.dataset.d)}"]` : '') + (b.dataset.id ? `[data-id="${q(b.dataset.id)}"]` : '') + (b.dataset.i ? `[data-i="${q(b.dataset.i)}"]` : '');
+};
+function openSheet(id, dateKey) {
+  if ($('sheet').hidden) opener = selOf(lastBtn);
+  const x = id ? shifts().find(z => z.id === id) : null;
+  const p = st.set.presets[0];
+  dr = x ? { id: x.id, date: x.s.slice(0, 10), s: x.s.slice(11), e: x.e.slice(11), t: x.t || '', g: Array.isArray(x.g) ? [...x.g] : [], del: 0, force: 0 }
+    : { id: null, date: dateKey || dk(now()), s: p.s, e: p.e, t: '', g: [], del: 0, force: 0 };
+  drawSheet(); $('sheet').hidden = false;
+  setTimeout(() => { const f = $('sh_date'); f && f.focus({ preventScroll: true }); }, 30);
+}
+function sheetInfo() {
+  const x = makeShift(dr.date, dr.s, dr.e, dr.t, dr.id || 'new', dr.g);
+  if (!x) return { ok: false, h: '<span class="bad">Pick a date and a start and end time that exist on that day.</span>' };
+  const S = P(x.s), E = P(x.e), ov = st.set.track.tags && dr.g.includes('cx') ? [] : overlaps(S, E, dr.id);
+  let h = `<b class="num">${fdur(E - S)}</b> · ${fday(S)} ${span(S, E)}`;
+  if (ov.length) h += `<br><span class="bad">Overlaps ${ov.map(o => `${fday(o.S)} ${span(o.S, o.E)}`).join(', ')}.</span>`;
+  return { ok: true, ov: ov.length, h, x };
+}
+function drawSheet() {
+  if (dr.mark) return drawMark();
+  const inf = sheetInfo();
+  $('sheet').innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><h2 id="shT">${dr.id ? 'Edit shift' : 'Add shift'}</h2>
+  <label class="f"><span>Date the shift starts</span><input type="date" id="sh_date" value="${esc(dr.date)}"></label>
+  <div class="row" style="margin-bottom:12px">${st.set.presets.map((p, i) => `<button class="chip" data-a="shPre" data-i="${i}" aria-pressed="${p.s === dr.s && p.e === dr.e}">${esc(p.n)} <span class="muted">${fshort(p.s)}–${fshort(p.e)}</span></button>`).join('')}</div>
+  <div class="grid2"><label class="f"><span>Start</span><input type="time" id="sh_s" value="${dr.s}"></label><label class="f"><span>End</span><input type="time" id="sh_e" value="${dr.e}"></label></div>
+  <label class="f"><span>Note (optional, e.g. charge, OT, float). No patient details.</span><input type="text" id="sh_t" maxlength="40" value="${esc(dr.t)}"></label>
+  ${st.set.track.tags ? `<p class="small muted" id="shTagsL" style="margin:0 0 6px">Shift tags (optional)</p><div class="row" role="group" aria-labelledby="shTagsL" style="margin-bottom:12px">${TAGS.map(([id, nm]) => `<button class="chip" data-a="shTag" data-g="${id}" aria-pressed="${dr.g.includes(id)}">${nm}</button>`).join('')}</div>` : ''}
+  ${!dr.id ? (() => { const xs = shifts().filter(x => dk(x.S) === dr.date); return xs.length ? `<p class="small muted" style="margin:0 0 8px">Already on this day:</p><ul class="list" style="margin-bottom:12px">${xs.map(x => `<li><span class="num">${span(x.S, x.E)}${x.t ? ' · ' + esc(x.t) : ''}</span><button class="btn" data-a="edit" data-id="${esc(x.id)}">Edit</button></li>`).join('')}</ul>` : ''; })() : ''}
+  <p id="shInfo" class="small" style="margin:0 0 14px">${inf.h}</p>
+  <div class="row"><button class="btn pri" data-a="shSave" id="shSave">${inf.ov && dr.force ? 'Save anyway' : 'Save'}</button><button class="btn" data-a="shClose">Cancel</button>${dr.id ? `<button class="btn dng" data-a="shDel" style="margin-left:auto">${dr.del ? 'Tap again to delete' : 'Delete'}</button>` : ''}</div></div>`;
+}
+const markDef = k => k === 'off' ? 'PTO' : k === 'dead' ? DEAD : '';
+function openMark() {
+  const k = ['off', 'due', 'dead'].find(z => st.set.track[z]);
+  if (!k) return;
+  if ($('sheet').hidden) opener = selOf(lastBtn);
+  dr = { mark: 1, k, d: dk(now()), e: '', t: markDef(k) };
+  drawSheet(); $('sheet').hidden = false;
+  setTimeout(() => { const f = $('mk_k'); f && f.focus({ preventScroll: true }); }, 30);
+}
+function markInfo() {
+  const bad = t => ({ ok: false, h: `<span class="bad">${t}</span>` });
+  if (st.marks.length >= MAXMARKS) return bad(`You have reached ${MAXMARKS} saved dates. Remove some first.`);
+  if (!dateOnly(dr.d)) return bad('Pick a date.');
+  const lab = String(dr.t).trim();
+  if (dr.k === 'off') {
+    const e = dr.e || dr.d;
+    if (!dateOnly(e)) return bad('Pick a last day, or leave it empty for one day.');
+    if (e < dr.d) return bad('The last day comes before the first day.');
+    const n = dayN(P(dr.d), P(e)) + 1;
+    if (n > 60) return bad('Time off can cover up to 60 days.');
+    if (!OFFT.includes(dr.t)) return bad('Pick a type.');
+    return { ok: true, h: `<b>${n} day${n === 1 ? '' : 's'}</b> · ${esc(dr.t)} · ${fday(P(dr.d))}${n > 1 ? ' to ' + fday(P(e)) : ''}`, m: { k: 'off', d: dr.d, e, t: dr.t } };
+  }
+  if (dr.k === 'due' && !lab) return bad('Type what is due.');
+  return { ok: true, h: `<b>${esc(lab || DEAD)}</b> · ${fday(P(dr.d))}`, m: { k: dr.k, d: dr.d, t: lab || DEAD } };
+}
+function drawMark() {
+  const inf = markInfo(), T = st.set.track;
+  const types = [['off', 'Time off'], ['due', 'Due date'], ['dead', 'Schedule deadline']].filter(([k]) => T[k] || k === dr.k);
+  const lab = dr.k === 'off' ? `<label class="f"><span>Type</span><select id="mk_t">${OFFT.map(o => `<option ${o === dr.t ? 'selected' : ''}>${o}</option>`).join('')}</select></label>`
+    : `<label class="f"><span>${dr.k === 'due' ? 'What is due' : 'Label'}</span><input type="text" id="mk_t" maxlength="40" value="${esc(dr.t)}" ${dr.k === 'due' ? 'list="mk_dl"' : ''}></label>${dr.k === 'due' ? `<datalist id="mk_dl">${DUES.map(o => `<option value="${esc(o)}"></option>`).join('')}</datalist>` : ''}`;
+  $('sheet').innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><h2 id="shT">Add a date</h2>
+  <label class="f"><span>What kind</span><select id="mk_k">${types.map(([k, l]) => `<option value="${k}" ${k === dr.k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+  <label class="f"><span>${dr.k === 'off' ? 'First day off' : 'Date'}</span><input type="date" id="mk_d" value="${esc(dr.d)}"></label>
+  ${dr.k === 'off' ? `<label class="f"><span>Last day off (leave empty for one day)</span><input type="date" id="mk_e" value="${esc(dr.e)}"></label>` : ''}
+  ${lab}
+  <p id="mkInfo" class="small" style="margin:0 0 14px">${inf.h}</p>
+  <div class="row"><button class="btn pri" data-a="mkSave" id="mkSave">Save</button><button class="btn" data-a="shClose">Cancel</button></div></div>`;
+}
+function refreshSheet() {
+  const inf = sheetInfo(); $('shInfo').innerHTML = inf.h; $('shSave').textContent = 'Save';
+  document.querySelectorAll('#sheet [data-a=shPre]').forEach(c => { const p = st.set.presets[+c.dataset.i]; c.setAttribute('aria-pressed', p.s === dr.s && p.e === dr.e); });
+  document.querySelectorAll('#sheet [data-a=shTag]').forEach(c => c.setAttribute('aria-pressed', dr.g.includes(c.dataset.g)));
+}
+function closeSheet() {
+  $('sheet').hidden = true; $('sheet').innerHTML = ''; dr = null;
+  pendingFocus = opener; opener = '';
+  if (pendingFocus) { try { const el = document.querySelector(pendingFocus); if (el) el.focus({ preventScroll: true }); } catch (_) { } } // a bad selector must never stop a save
+  setTimeout(() => { pendingFocus = ''; }, 0);
+}
+
+/* ---------- toast ---------- */
+let tt = 0;
+function toast(t) { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(tt); tt = setTimeout(() => { el.hidden = true; }, 2600); }
+
+/* ---------- render ---------- */
+const VIEWS = { tonight: vTonight, sleep: vSleep, shifts: vShifts, prefs: vPrefs };
+function render() {
+  document.documentElement.toggleAttribute('data-red', !!st.set.red);
+  const n = now();
+  $('clock').textContent = `${fday(n)} · ${ft(n)}`;
+  wipeArm = 0; restoreArm = 0;
+  const keepBk = $('bk') ? $('bk').value : brokenRaw && ui.view === 'prefs' ? brokenRaw : '';
+  const setup = needSetup() && ui.view !== 'prefs';
+  $('nav').hidden = setup;
+  $('redBtn').setAttribute('aria-pressed', String(!!st.set.red));
+  $('view').innerHTML = setup ? vSetup() : VIEWS[ui.view]();
+  if ($('bk') && keepBk) $('bk').value = keepBk;
+  document.querySelectorAll('nav a').forEach(a => { if (a.dataset.v === ui.view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $('gear').setAttribute('aria-current', ui.view === 'prefs' ? 'page' : 'false');
+  if (pendingFocus) { try { const el = document.querySelector(pendingFocus); pendingFocus = ''; if (el) el.focus({ preventScroll: true }); } catch (_) { pendingFocus = ''; } }
+}
+function route() {
+  const h = location.hash.slice(1);
+  const v = VIEWS[h] ? h : 'tonight';
+  if (v !== ui.view) { ui.view = v; window.scrollTo(0, 0); }
+  render();
+}
+function commit(msg) { save(); render(); if (msg) toast(msg); }
+
+/* ---------- events ---------- */
+let wipeArm = 0, restoreArm = 0;
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]');
+  if (!b) { if (e.target.id === 'sheet') closeSheet(); return; }
+  const a = b.dataset.a, n = now();
+  lastBtn = b;
+  if (a !== 'wipe') wipeArm = 0;
+  if (a !== 'restore') restoreArm = 0;
+  switch (a) {
+    case 'quick': {
+      const p = st.set.presets[+b.dataset.p] || st.set.presets[0];
+      const x = makeShift(dk(n), p.s, p.e, '');
+      if (!x) { toast('That time does not exist today (daylight saving). Add it from the Shifts tab.'); break; }
+      if (overlaps(P(x.s), P(x.e)).length) { toast('That overlaps a shift you already have.'); break; }
+      st.shifts.push(x); commit(`Added ${p.n.toLowerCase()} shift today.`); break;
+    }
+    case 'fillmode': ui.fill = true; break;
+    case 'caf': { const d = drinks()[+b.dataset.i]; if (!d) break; st.logs.push({ id: uid(), k: 'c', at: n.getTime(), mg: d.mg, n: d.n }); commit(`Logged ${d.mg} mg.`); break; }
+    case 'cafOther': ui.cafOpen = !ui.cafOpen; render(); if (ui.cafOpen) $('cafmg')?.focus(); break;
+    case 'cafAdd': {
+      const v = Math.round(+$('cafmg').value);
+      if (!(v > 0 && v <= 1000)) { toast('Enter a number from 1 to 1000 mg.'); break; }
+      st.logs.push({ id: uid(), k: 'c', at: n.getTime(), mg: v, n: 'Other' }); ui.cafOpen = false; ui.cafDraft = ''; commit(`Logged ${v} mg.`); break;
+    }
+    case 'rmlog': st.logs = st.logs.filter(l => l.id !== b.dataset.id); commit('Removed.'); break;
+    case 'water': st.logs.push({ id: uid(), k: 'w', at: n.getTime() }); commit(); break;
+    case 'waterUndo': {
+      const t = n.getTime(), w = st.logs.filter(l => l.k === 'w' && l.at > t - 24 * H && l.at <= t).sort((x, y) => y.at - x.at)[0];
+      if (w) { st.logs = st.logs.filter(l => l !== w); commit(); } break;
+    }
+    case 'cafInfo': ui.cafInfo = !ui.cafInfo; render(); break;
+    case 'red': st.set.red = !st.set.red; commit(); break;
+    case 'late': {
+      const ph = phase(n), m = +b.dataset.m;
+      if (!ph.x || (ph.k !== 'during' && ph.k !== 'after') || ![15, 30, 60].includes(m)) { render(); break; }
+      const raw = st.shifts.find(z => z.id === ph.x.id); if (!raw) break;
+      const E2 = new Date(ph.x.E.getTime() + m * M), nx = active().find(z => z.id !== raw.id && z.S >= ph.x.S && z.S < E2);
+      if (nx) { toast('That would run into your next shift.'); break; }
+      const c = { ...raw, e: L(E2) };
+      if (!validShift(c) || !P(c.e) || P(c.e).getTime() !== E2.getTime()) { toast('That end time is not possible on that day.'); break; }
+      raw.e = c.e; commit(`Shift end moved to ${ft(E2)}.`); break;
+    }
+    case 'setupSkip': {
+      const p0 = st.set.presets[0];
+      if (hm(p0.e) <= hm(p0.s) || hm(p0.s) >= 15 * 60) st.set.bed = nightBed(p0.e, st.set.commute, st.set.wind);
+      st.set.setup = true; commit(); break;
+    }
+    case 'setupDone': {
+      const f = ONB(), cm = Math.round(+f.cm), brk = Math.round(+f.brk);
+      if (!isHM(f.s) || !isHM(f.e) || f.s === f.e) { toast('Pick a start and an end time that differ.'); break; }
+      if (!(f.cm !== '' && cm >= 0 && cm <= 240) || !(f.brk !== '' && brk >= 0 && brk <= 120)) { toast('Drive is 0 to 240 minutes and break is 0 to 120.'); break; }
+      let sx = null;
+      if (f.date) { sx = dateOnly(f.date) ? makeShift(f.date, f.s, f.e, '') : null; if (!sx) { toast('Pick a shift date that exists, or leave it empty.'); break; } }
+      const night = hm(f.e) <= hm(f.s) || hm(f.s) >= 15 * 60, mine = { n: night ? 'Night' : 'Day', s: f.s, e: f.e };
+      st.set.presets = [mine, clone(DEF.set.presets[night ? 1 : 0])]; // keep one night and one day preset
+      st.set.commute = cm; st.set.brk = brk; st.set.setup = true;
+      if (night) st.set.bed = nightBed(f.e, cm, st.set.wind); // days off stay on nights: usual sleep starts after the drive home
+      if (sx) st.shifts.push(sx);
+      ui.setup = null; commit('You are set up.'); break;
+    }
+    case 'mon': { const [y, m] = ui.ym.split('-').map(Number), d = new Date(y, m - 1 + +b.dataset.n, 1); ui.ym = dk(d).slice(0, 7); render(); break; }
+    case 'thisMonth': ui.ym = dk(n).slice(0, 7); render(); break;
+    case 'fill': ui.fill = true; ui.fp = clamp(ui.fp, 0, st.set.presets.length - 1); render(); break;
+    case 'fillDone': ui.fill = false; render(); break;
+    case 'fp': ui.fp = +b.dataset.i; render(); break;
+    case 'day': {
+      const k = b.dataset.d;
+      if (!ui.fill) {
+        const xs = shifts().filter(x => dk(x.S) === k);
+        if (xs.length === 1) openSheet(xs[0].id); else openSheet(null, k);
+        break;
+      }
+      const p = st.set.presets[ui.fp] || st.set.presets[0];
+      const same = st.shifts.filter(x => x.s.slice(0, 10) === k);
+      const x = makeShift(k, p.s, p.e, '');
+      if (!x) { toast('That time does not exist on that day (daylight saving).'); break; }
+      const hits = same.filter(z => z.s === x.s && z.e === x.e), hit = hits[0];
+      if (hits.length > 1) { toast(`${fday(P(k))} has more than one matching shift. Tap Done, then tap the day to choose.`); break; }
+      if (hit) { st.shifts = st.shifts.filter(z => z !== hit); commit(); break; }
+      if (same.length) { toast(`${fday(P(k))} already has a shift. Tap Done, then tap the day to change it.`); break; }
+      const ids = new Set(same.map(z => z.id));
+      const ov = active().filter(z => !ids.has(z.id) && z.S < P(x.e) && P(x.s) < z.E);
+      if (ov.length) { toast(`Overlaps ${fday(ov[0].S)} ${span(ov[0].S, ov[0].E)}.`); break; }
+      st.shifts = st.shifts.filter(z => !ids.has(z.id)); st.shifts.push(x); commit(); break;
+    }
+    case 'add': openSheet(null, ui.ym === dk(n).slice(0, 7) ? dk(n) : ui.ym + '-01'); break;
+    case 'edit': openSheet(b.dataset.id); break;
+    case 'shPre': { const p = st.set.presets[+b.dataset.i]; dr.s = p.s; dr.e = p.e; dr.force = 0; drawSheet(); break; }
+    case 'shClose': closeSheet(); break;
+    case 'shTag': {
+      const g = b.dataset.g, i = dr.g.indexOf(g);
+      if (i < 0) dr.g.push(g); else dr.g.splice(i, 1);
+      dr.force = 0; refreshSheet(); break;
+    }
+    case 'addMark': openMark(); break;
+    case 'rmMark': st.marks = st.marks.filter(z => z.id !== b.dataset.id); commit('Removed.'); break;
+    case 'mkSave': {
+      const inf = markInfo();
+      if (!inf.ok) { drawSheet(); break; }
+      st.marks.push({ ...inf.m, id: uid() }); closeSheet(); commit('Date saved.'); break;
+    }
+    case 'shSave': {
+      const inf = sheetInfo();
+      if (!inf.ok) { drawSheet(); break; }
+      if (inf.ov && !dr.force) { dr.force = 1; drawSheet(); toast('This overlaps another shift. Tap Save anyway to keep both.'); break; }
+      const x = { ...inf.x, id: dr.id || uid() };
+      st.shifts = st.shifts.filter(z => z.id !== dr.id); st.shifts.push(x);
+      const was = !!dr.id; closeSheet(); commit(was ? 'Shift updated.' : 'Shift added.'); break;
+    }
+    case 'shDel': {
+      if (!dr.del) { dr.del = 1; drawSheet(); break; }
+      const id = dr.id; st.shifts = st.shifts.filter(z => z.id !== id);
+      closeSheet(); commit('Shift deleted.');
+      { // the opener (Edit button or day cell) may be gone: land on Add shift, else the view container
+        const f = document.querySelector('#view [data-a="add"]') || $('view');
+        if (f === $('view')) f.setAttribute('tabindex', '-1');
+        f.focus({ preventScroll: true });
+      }
+      break;
+    }
+    case 'addPre': st.set.presets.push({ n: 'Shift', s: '19:00', e: '07:00' }); commit(); break;
+    case 'rmPre': if (st.set.presets.length > 1) { st.set.presets.splice(+b.dataset.i, 1); ui.fp = 0; commit(); } break;
+    case 'backup': {
+      const txt = brokenRaw || JSON.stringify({ app: 'nightside', v: 2, saved: L(n), data: { ...st, set: { ...st.set, bk: dk(n) } } }); // damaged data is copied verbatim
+      const ta = $('bk'); ta.value = txt;
+      const done = () => { st.set.bk = dk(now()); save(); render(); toast('Backup copied. Paste it into a note or message to yourself.'); };
+      const fail = () => { ta.focus(); ta.select(); toast('Copy was blocked here. The backup is in the box, selected; copy it by hand.'); };
+      try { navigator.clipboard.writeText(txt).then(done, fail); } catch (_) { fail(); }
+      break;
+    }
+    case 'restore': {
+      let d;
+      try { d = normalize(JSON.parse($('bk').value.trim())); }
+      catch (er) { toast(er && er.code === 'newer' ? 'That backup was made by a newer version of Nightside.' : er && er.code === 'none' ? 'No readable shifts in that backup.' : 'That is not a Nightside backup.'); break; }
+      if (!restoreArm) { restoreArm = 1; b.textContent = `Tap again to replace everything with ${d.shifts.length} shift${d.shifts.length === 1 ? '' : 's'} from the backup${d.dropped || d.droppedMarks ? ` (${d.dropped + d.droppedMarks} skipped as unreadable)` : ''}`; break; }
+      restoreArm = 0; delete d.dropped; delete d.droppedLogs; delete d.droppedMarks; d.set.setup = true; st = d; holdSave = false; // replacing explicitly releases the hold
+      if (save()) { brokenRaw = ''; $('bk').value = ''; commit('Backup restored.'); }
+      else { render(); toast('Restored for now, but it could not be saved on this device. Keep the backup text.'); }
+      break;
+    }
+    case 'wipe': {
+      if (!wipeArm) { wipeArm = 1; b.textContent = 'Tap again to delete everything. This cannot be undone.'; break; }
+      wipeArm = 0; st = clone(DEF); ui.ym = ''; ui.setup = null; brokenRaw = ''; holdSave = false; saveFailed = false;
+      if ($('bk')) $('bk').value = '';
+      let failed = false;
+      if (store) {
+        const ks = [KEY];
+        try { for (let i = 0; i < store.length; i++) { const k = store.key(i); if (k && UNREAD.test(k)) ks.push(k); } } catch (_) { failed = true; }
+        for (const k of ks) { try { store.removeItem(k); } catch (_) { failed = true; } }
+        try { if (store.getItem(KEY) !== null) failed = true; } catch (_) { failed = true; }
+        for (const k of ks) { try { if (store.getItem(k) !== null) failed = true; } catch (_) { failed = true; } }
+      }
+      msgs.clear(); if (!store) warn(NOSTORE); else showMsgs();
+      commit(failed ? 'Could not delete everything. Some data may remain on this device.' : 'All data deleted.'); break;
+    }
+  }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'cafmg') ui.cafDraft = String(t.value).slice(0, 8);
+  if (t.id && t.id.startsWith('fr_') && needSetup()) { const f = ONB(), k = t.id.slice(3); if (k in f) f[k] = String(t.value).slice(0, 12); }
+  if (t.id === 'bk' && restoreArm) { restoreArm = 0; $('restoreBtn').textContent = 'Restore from pasted backup'; }
+  if (dr && dr.mark && t.id && t.id.startsWith('mk_')) {
+    const k = t.id.slice(3);
+    if (k === 'k' && ['off', 'due', 'dead'].includes(t.value)) { dr.k = t.value; dr.t = markDef(dr.k); drawSheet(); const f = $('mk_k'); f && f.focus({ preventScroll: true }); return; }
+    if (k === 'd' || k === 'e') dr[k] = t.value; else if (k === 't') dr.t = t.value.slice(0, 40);
+    $('mkInfo').innerHTML = markInfo().h;
+  } else if (dr && !dr.mark && t.id && t.id.startsWith('sh_')) {
+    const k = t.id.slice(3);
+    if (k === 'date') dr.date = t.value; else if (k === 's') dr.s = t.value; else if (k === 'e') dr.e = t.value; else if (k === 't') dr.t = t.value;
+    dr.force = 0; refreshSheet();
+  }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.pre !== undefined) {
+    const p = st.set.presets[+t.dataset.pre], k = t.dataset.k;
+    if (!p) return;
+    if (k === 'n') p.n = t.value.trim().slice(0, 16) || 'Shift';
+    else if (isHM(t.value)) p[k] = t.value; else { render(); return; }
+    save(); return;
+  }
+  if (t.dataset.trk !== undefined) { if (TRACKS.includes(t.dataset.trk)) { st.set.track[t.dataset.trk] = !!t.checked; commit(); } return; }
+  if (t.dataset.drink !== undefined) {
+    const i = +t.dataset.drink, v = parseFloat(t.value);
+    if (i >= 0 && i < 3 && Number.isFinite(v)) st.set.drinks[i] = clamp(Math.round(v), 1, 1000);
+    commit(); return;
+  }
+  const k = t.dataset.set; if (!k) return;
+  const s = st.set;
+  if (k === 'h24') s.h24 = t.value === 'auto' ? null : t.value === '24';
+  else if (k === 'red') s.red = t.checked;
+  else if (k === 'bed') { if (isHM(t.value)) s.bed = t.value; }
+  else if (k === 'payStart') s.payStart = P(t.value) ? t.value : '';
+  else if (k === 'payday') s.payday = dateOnly(t.value) ? t.value : '';
+  else if (k === 'week' || k === 'payLen') s[k] = +t.value;
+  else if (k === 'payEvery') s.payEvery = +t.value === 7 ? 7 : 14;
+  else {
+    const lim = { sleep: [4, 12], commute: [0, 240], cafGap: [0, 12], caf: [0, 2000], water: [1, 30], target: [1, 100],
+      arrive: [0, 90], nap: [0, 180], wind: [0, 120], dayBuf: [30, 180], runGap: [12, 48], soon: [0.5, 6], brk: [0, 120], keep: [7, 365] }[k];
+    const v = parseFloat(t.value);
+    if (lim && Number.isFinite(v)) s[k] = clamp(['water', 'arrive', 'nap', 'wind', 'dayBuf', 'brk', 'keep'].includes(k) ? Math.round(v) : v, lim[0], lim[1]);
+  }
+  commit();
+});
+document.addEventListener('toggle', e => { if (e.target && e.target.id === 'adv') ui.adv = !!e.target.open; }, true);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && dr) { closeSheet(); return; }
+  if (e.key === 'Tab' && dr && !$('sheet').hidden) { // keep Tab inside the open sheet
+    const f = [...$('sheet').querySelectorAll('button,input,select,textarea,a[href],[tabindex]')].filter(x => !x.disabled && x.tabIndex >= 0 && !x.hidden && x.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1], a = document.activeElement;
+    if (!$('sheet').contains(a)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && a === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+  }
+});
+addEventListener('hashchange', route);
+addEventListener('storage', e => {
+  if (e.key !== KEY && e.key !== null) return; // null means the whole store was cleared in another tab
+  st = load();
+  if (dr && dr.id && !st.shifts.some(z => z.id === dr.id)) { closeSheet(); toast('That shift was changed or deleted in another tab.'); }
+  if ($('bk')) $('bk').value = '';
+  render();
+});
+function tick() {
+  const a = document.activeElement;
+  if (dr || !$('sheet').hidden || (a && /INPUT|SELECT|TEXTAREA/.test(a.tagName))) { $('clock').textContent = `${fday(now())} · ${ft(now())}`; return; }
+  render();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+setInterval(tick, 30e3);
+
+function start(d) {
+  if (d && typeof d === 'object') { if (typeof d.ym === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(d.ym)) ui.ym = d.ym; if (typeof d.fill === 'boolean') ui.fill = d.fill; if (Number.isInteger(d.fp)) ui.fp = clamp(d.fp, 0, st.set.presets.length - 1); if (typeof d.cafOpen === 'boolean') ui.cafOpen = d.cafOpen; if (typeof d.cafDraft === 'string') ui.cafDraft = d.cafDraft.slice(0, 8); }
+  if (st.set.setup && !st.set.born) save();
+  window.claude?.hot?.snapshot?.(() => ({ ym: ui.ym, fill: ui.fill, fp: ui.fp, cafOpen: ui.cafOpen, cafDraft: ui.cafDraft }));
+  route();
+}
+if (!/^https?:$/.test(location.protocol)) window.__ns = { get st() { return st; }, ui, render, plan, holidays, phase, backupDue, cafStart, shifts, save, normalize, makeShift, nextMainSleep, P, totals, isPay, nextPay, restWarn: () => restWarn(now()), active, load: () => { st = load(); render(); } };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
