@@ -173,6 +173,128 @@ button.ib[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
 .ib.sm{width:44px;height:44px;border-radius:50%;font-weight:800;font-size:14px;flex:none}
 .sl{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+/* ---------- finish: one quiet surface, hairlines, medium weights; solid pink is kept for the main action ---------- */
+:root{--hair:color-mix(in srgb,var(--line) 62%,var(--pan));--round:ui-rounded,"SF Pro Rounded",Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a99fb8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5 8 10.5l4-4'/%3E%3C/svg%3E");--ease:cubic-bezier(.2,.7,.3,1)}
+:root[data-red] :is(.btn:not(.pri):not(.quiet):not(.dng),.chip:not([aria-pressed=true]),.ib:not(.sm):not([aria-pressed=true]):not([aria-current=page]),input:not([type=checkbox]),select,textarea){border-color:#6b1812}
+:root[data-red]{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23dd5a4c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5 8 10.5l4-4'/%3E%3C/svg%3E")}
+b,strong{font-weight:650}
+header h1{font-family:var(--round);font-size:22px;font-weight:700;letter-spacing:0}
+.clock{font-size:13px;margin-top:2px}
+.ib{border-color:transparent}
+a.ib{color:var(--mute)}
+a.ib[aria-current=page]{color:var(--acc);border-color:var(--acc)}
+#redBtn{font-weight:600}
+.card{border-color:var(--hair);border-radius:20px;padding:20px}
+.card h2{font-size:16px;font-weight:600;margin:0 0 12px}
+.card h2 .muted{font-weight:500}
+.big{font-size:20px;font-weight:600;line-height:1.25}
+.hero{grid-template-columns:144px minmax(0,1fr);gap:16px}
+.hero .big{font-size:20px;font-weight:600}
+.hero .big .num{display:block;font-family:var(--round);font-size:28px;line-height:1.15;white-space:nowrap}
+.hero p{margin:0 0 6px}
+.hero p:last-child{margin:0}
+.ring .trk,.ring .prg{stroke-width:9}
+.ring .cut{stroke-linecap:butt}
+.ring .hr{stroke:var(--pan);stroke-width:1.6}
+.ring b{font-family:var(--round);font-size:24px;font-weight:650}
+.ring .mid span{margin-top:2px}
+.kpi{font-family:var(--round);font-size:34px;font-weight:650}
+.kpi small{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:500}
+.nextup{margin-top:20px;padding:12px 14px;font-weight:600}
+.facts{margin-top:16px;border-top:1px solid var(--hair)}
+.facts p{display:flex;gap:10px;margin:0;padding:10px 0;border-top:1px solid var(--hair);font-size:14px;line-height:1.45;color:var(--ink)}
+.facts p:first-child{border-top:0}
+.facts p:last-child{padding-bottom:0}
+.facts svg{width:18px;height:18px;flex:none;margin-top:1px;color:var(--mute)}
+.late{margin-top:20px}
+.late div{margin-top:8px}
+.btn,.chip{border-color:transparent;transition:background-color .16s var(--ease),transform .12s var(--ease)}
+.btn:active,.chip:active,.ib:active{transform:scale(.98)}
+@media(hover:hover){.btn:not(.pri):not(.quiet):hover,.chip:hover,.ib:hover{background-color:color-mix(in srgb,var(--ink) 8%,var(--pan2))}}
+.btn.dng{border-color:var(--bad);background:none}
+.btn.quiet:disabled{opacity:.6}
+.chip[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 16%,var(--pan2));color:var(--acc);border-color:var(--acc)}
+.ib.sm{border:0;background:none;margin:-10px -12px -10px 0;color:var(--mute)}
+.ib.sm span{display:grid;place-items:center;width:24px;height:24px;border:1.5px solid currentColor;border-radius:50%;font-size:13px;font-weight:700;line-height:1}
+.ib.sm[aria-expanded=true]{color:var(--acc)}
+.meter{height:8px;margin:10px 0 12px}
+.drinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.drinks .chip{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px;text-align:left}
+.cups{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin:4px 0 16px}
+.cups i{width:auto;height:28px;border-width:1.5px;border-radius:4px 4px 9px 9px;opacity:1;border-color:color-mix(in srgb,var(--wat) 45%,var(--pan))}
+.cups i:not(.f){border-top-color:transparent}
+.cups i.f{border-color:var(--wat)}
+.list li{border-top-color:var(--hair);padding:8px 0}
+.list li>span>.muted{white-space:nowrap}
+.up .num,.up .hrs{display:block;margin-top:2px}
+.x{margin-right:-14px}
+details summary{list-style:none;justify-content:space-between}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"";width:18px;height:18px;flex:none;background:var(--chev) center/18px no-repeat;transition:transform .16s var(--ease)}
+details[open]>summary::after{transform:rotate(180deg)}
+.log{font-size:15px}.log>span:first-child{flex:1}.log .muted{font-size:13px;margin-left:4px}.log .x{margin-left:-8px}
+.list .g{display:inline-block;min-width:18px}
+.day.free{padding:14px 0}.day.free h3{margin:0;font-size:15px}.day.free .small{font-size:14px}
+.act .btn{flex:1 1 auto}
+input[type=text],input[type=number],input[type=time],input[type=date],select,textarea{border-color:transparent;border-radius:12px;padding-inline:12px}
+textarea{padding-block:12px}
+select{-webkit-appearance:none;appearance:none;padding-right:34px;background-image:var(--chev);background-repeat:no-repeat;background-position:right 10px center;background-size:18px}
+select option{background:var(--pan2);color:var(--ink)}
+input::-webkit-calendar-picker-indicator{background-image:var(--chev);background-size:18px;background-position:center;background-repeat:no-repeat;width:18px;height:18px;padding:0;margin:0;position:absolute;right:10px;top:calc(50% - 9px);opacity:1}
+input[type=date],input[type=time]{position:relative}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;position:relative;width:48px;height:28px;margin:0;flex:none;border-radius:14px;background:var(--pan2);border:1.5px solid var(--mute);cursor:pointer;transition:background-color .16s var(--ease)}
+input[type=checkbox]::before{content:"";position:absolute;left:3px;top:3px;width:19px;height:19px;border-radius:50%;background:var(--mute);transition:transform .16s var(--ease)}
+input[type=checkbox]:checked{background:var(--btn);border-color:var(--btn)}
+input[type=checkbox]:checked::before{background:var(--btnInk);transform:translateX(20px)}
+.tkrow{width:auto;gap:16px;margin:0;padding:12px 0;border-top:1px solid var(--hair);cursor:pointer}
+.tkrow:first-of-type{border-top:0}
+.tkrow .small{display:inline-block;margin-top:2px;line-height:1.45}
+.tkrow input{width:48px;height:28px}
+.tkrow+.grid2{border-top:1px solid var(--hair);padding-top:16px}
+.day{padding:20px 0;border-color:var(--hair)}
+.day:last-child{padding-bottom:0}
+.day h3{font-size:16px;font-weight:600;margin-bottom:10px;align-items:baseline}
+.day h3 .muted{font-weight:500}
+.tl{height:28px;background:linear-gradient(90deg,transparent calc(25% - 1px),var(--line) calc(25% - 1px) 25%,transparent 25% calc(50% - 1px),var(--line) calc(50% - 1px) 50%,transparent 50% calc(75% - 1px),var(--line) calc(75% - 1px) 75%,transparent 75%),var(--pan2)}
+.tl .s,.tl .n,.tl .r,.tl .w{border-radius:6px}
+.tl .c{border-radius:0}
+.ticks{margin-top:4px}
+.ev{margin-top:12px}
+.ev li{gap:10px;padding:5px 0;line-height:1.4}
+.ev li>span:nth-child(2){flex:1}
+.ev b{font-weight:600}
+.ev .at{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ev .sub{display:block;color:var(--mute);font-size:13px}
+.legend{gap:8px 14px}
+.calc{padding:16px}
+.cal{gap:3px}
+.cal .dh{padding-bottom:6px}
+.cal button{min-height:50px;padding:5px 0 4px;border-radius:12px;background-color:transparent}
+.cal button.has{background-color:var(--pan2);border-color:color-mix(in srgb,var(--acc) 45%,var(--pan))}
+.cal button.has.night{background-color:color-mix(in srgb,var(--acc) 20%,var(--pan));border-color:transparent}
+.cal button.out.has{background:none;border-color:var(--line)}
+.cal button.today,.cal button.today.has.night,.cal button.today.out.has{border-color:var(--ink)}
+.cal button em,.cal button.night em{color:var(--acc);font-size:11px;font-weight:650;line-height:1.2}
+:root[data-red] .cal button.has.night em{color:#ff8a7e}
+.cal button.pay{box-shadow:none}
+.cal button.off{border-radius:12px}
+.cal button em,.cal button.night em{font-size:12px;overflow-wrap:normal}
+.cal em .ln{display:block;width:max-content;margin-inline:auto;white-space:nowrap}
+.wrap,.sheet{overflow-wrap:break-word}
+.cal button em small{display:block;font-size:11px;font-weight:600;margin-top:1px}
+.mks{gap:4px;font-size:12px}
+.bdg{font-weight:650}
+.fillbar{border-color:transparent;padding:14px}
+.preset{border-top:1px solid var(--hair);padding:16px 0 20px}
+.preset:first-of-type{border-top:0;padding-top:0}
+nav{border-top-color:var(--hair)}
+nav a{transition:color .16s var(--ease)}
+nav a[aria-current=page]{background:none}
+.sheet{border-color:var(--hair);border-radius:24px 24px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+.sheet h2{font-size:20px;font-weight:600;margin-bottom:16px}
+.scrim{animation:fade .16s var(--ease)}
+@keyframes fade{from{opacity:0}}
+@media(max-width:360px){.hero{grid-template-columns:112px minmax(0,1fr);gap:14px}.hero .big .num{font-size:23px}.card{padding:16px}.calc{padding:16px 6px}.cal{gap:2px}.cal button em small{font-size:10.5px;letter-spacing:-.01em}.drinks .chip{padding-inline:9px;font-size:13px}.ring b{font-size:19px}input[type=date]{padding-right:0}input[type=date]::-webkit-calendar-picker-indicator{opacity:0}.ev li{flex-wrap:wrap;row-gap:0}.ev li>span:nth-child(2){flex:1 1 calc(100% - 20px)}.ev .at{margin-left:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -441,6 +563,11 @@ function rel(d) {
 const relw = d => { const r = rel(d); return r === 'Today' ? '' : /^(Tomorrow|Yesterday)$/.test(r) ? r.toLowerCase() + ' ' : r + ' '; };
 const span = (a, b) => `${ft(a)}–${ft(b)}${day0(new Date(a)).getTime() !== day0(new Date(b)).getTime() ? ' (next day)' : ''}`;
 
+const spanS = (a, b) => ft(a) === ft(b) ? span(a, b) : `${ft(a)}–${ft(b)}`; // where the day is already clear; a 24 h shift keeps (next day)
+const wide = s => [...s].reduce((q, c) => q + (/[ -~]/.test(c) ? /[MWmw@%]/.test(c) ? 1.6 : /[A-Z0-9&]/.test(c) ? 1.2 : /[iljtfr.,'’ ()|\/-]/.test(c) ? .6 : 1 : 1.8), 0); // rough width in letters
+// A calendar square is about 6 letters wide: show the leading words of a note that fit whole, else the word Note. The full text is in Coming up and the editor.
+const cellNote = t => { let o = ''; for (const w of t.trim().split(/\s+/)) { const c = o ? o + ' ' + w : w; if (wide(c) > 6) break; o = c; } return t.trim() ? o || 'Note' : ''; };
+
 /* ---------- shifts & plan ---------- */
 const shifts = () => st.shifts.map(x => ({ ...x, S: P(x.s), E: P(x.e) })).sort((a, b) => a.S - b.S);
 const tg = x => st.set.track.tags && Array.isArray(x.g) ? x.g : [];
@@ -572,9 +699,9 @@ const IC = {
 };
 
 /* ---------- views ---------- */
-function ring(p, big, small) {
+function ring(p, big, small, hrs = 0) { // hrs cuts the ring into the hours of the shift
   const c = 2 * Math.PI * 52;
-  return `<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/><circle class="prg" cx="60" cy="60" r="52" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - clamp(p, 0, 1))).toFixed(1)}" transform="rotate(-90 60 60)" ${p <= 0 ? 'stroke-opacity="0"' : ''}/></svg><div class="mid"><b>${big}</b><span>${small}</span></div></div>`;
+  return `<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/><circle class="prg${hrs ? ' cut' : ''}" cx="60" cy="60" r="52" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - clamp(p, 0, 1))).toFixed(1)}" transform="rotate(-90 60 60)" ${p <= 0 ? 'stroke-opacity="0"' : ''}/>${hrs ? Array.from({ length: Math.ceil(hrs) }, (_, i) => `<line class="hr" x1="60" y1="2" x2="60" y2="14" transform="rotate(${(i / hrs * 360).toFixed(1)} 60 60)"/>`).join('') : ''}</svg><div class="mid"><b>${big}</b><span>${small}</span></div></div>`;
 }
 const needSetup = () => !st.set.setup && !st.shifts.length;
 const ONB = () => ui.setup || (ui.setup = { s: '19:00', e: '07:00', cm: String(DEF.set.commute), brk: String(DEF.set.brk), date: '' });
@@ -586,7 +713,7 @@ function vSetup() {
   <div class="grid2">${fld('fr_s', 'Shift starts', `<input type="time" id="fr_s" value="${esc(f.s)}">`)}${fld('fr_e', 'Shift ends', `<input type="time" id="fr_e" value="${esc(f.e)}">`)}
   ${fld('fr_cm', 'Drive each way (minutes)', `<input type="number" id="fr_cm" inputmode="numeric" min="0" max="240" step="5" value="${esc(f.cm)}">`)}${fld('fr_brk', 'Unpaid break (minutes)', `<input type="number" id="fr_brk" inputmode="numeric" min="0" max="120" step="5" value="${esc(f.brk)}">`)}</div>
   ${fld('fr_date', 'Your next shift date (optional)', `<input type="date" id="fr_date" value="${esc(f.date)}">`)}
-  <div class="row"><button class="btn pri" data-a="setupDone">Start</button><button class="btn" data-a="setupSkip">Skip, use the defaults</button></div>
+  <div class="row act" style="margin-top:4px"><button class="btn pri" data-a="setupDone">Start</button><button class="btn" data-a="setupSkip">Skip, use the defaults</button></div>
   <p class="note">Already use Nightside on another device? <a href="#prefs">Restore a backup in Settings</a>.</p></section>`;
 }
 function phase(n) {
@@ -617,9 +744,9 @@ function lateRow(x) {
 function planNowLine(n) {
   const t = n.getTime(), p = plan().filter(v => v.k !== 'gap');
   const cur = p.find(v => v.b <= t && t < v.e);
-  if (cur) return `<p class="muted small">Planned now: ${esc(cur.txt.toLowerCase())} until ${ft(cur.e)}.</p>`;
+  if (cur) return `<p>${IC.bed}<span>Planned now: ${esc(cur.txt.toLowerCase())} until ${ft(cur.e)}</span></p>`;
   const nx = p.find(v => v.b > t && v.b - t < 24 * H);
-  return nx ? `<p class="muted small">Next in your plan: ${esc(nx.txt.toLowerCase())}, ${relw(new Date(nx.b))}${ft(nx.b)}–${ft(nx.e)}.</p>` : '';
+  return nx ? `<p>${IC.bed}<span>Next in your plan: ${esc(nx.txt.toLowerCase())}, ${relw(new Date(nx.b))}${ft(nx.b)}–${ft(nx.e)}</span></p>` : '';
 }
 function vTonight() {
   const n = now(), s = st.set, ph = phase(n), x = ph.x;
@@ -632,7 +759,7 @@ function vTonight() {
     const p = (n - x.S) / (x.E - x.S), lc = lastCaf(n);
     const caf = lc && lc.t > n.getTime() && lc.t < x.E.getTime();
     const step = caf ? `Last caffeine by <b class="num">${ft(lc.t)}</b> <span class="muted num">(in ${fdur(lc.t - n.getTime())})</span>` : `Shift ends at <b class="num">${ft(x.E)}</b><span class="muted">, then a ${s.commute} min drive home</span>`;
-    hero = `<div class="card"><div class="hero">${ring(p, fdur(x.E - n), 'left')}<div><p class="big">On shift${x.t ? ' · ' + esc(x.t) : ''}</p><p class="num">${span(x.S, x.E)}</p><p class="muted small num">${Math.floor(p * 100)}% done · ${fdur(n - x.S)} in</p></div></div><p class="nextup">${caf ? IC.cup : IC.clock}<span><b>Next:</b> ${step}</span></p>${lateDue(ph, n) ? lateRow(x) : ''}</div>`;
+    hero = `<div class="card"><div class="hero">${ring(p, fdur(x.E - n), 'left', (x.E - x.S) / H)}<div><p class="big">On shift</p><p class="num">${spanS(x.S, x.E)}</p>${x.t ? `<p>${esc(x.t)}</p>` : ''}<p class="muted small num">${fdur(n - x.S)} in</p></div></div><p class="nextup">${caf ? IC.cup : IC.clock}<span><b>Next:</b> ${step}</span></p>${lateDue(ph, n) ? lateRow(x) : ''}</div>`;
   } else if (ph.k === 'after') {
     const ns = nextMainSleep(n);
     hero = `<div class="card"><h2><span class="t">${IC.bed}Heading home</span><span class="muted small num">ended ${ft(x.E)}</span></h2><p class="big" style="margin:0 0 6px">Shift done.</p>
@@ -642,10 +769,10 @@ function vTonight() {
     const until = x.S - n, soon = until <= s.soon * H, lv = new Date(x.S.getTime() - (s.arrive + s.commute) * M), lc = lastCaf(n);
     const pe = active().reduce((m, z) => z.E <= n && (m === null || z.E > m) ? z.E : m, null); // latest finish, even if a shift is nested in another
     const p = pe ? (n - pe) / (x.S - pe) : 0;
-    hero = `<div class="card"><div class="hero">${ring(p, fdur(until), soon ? 'until start' : 'until shift')}<div><p class="big">${lv > n ? `Leave by <span class="num">${ft(lv)}</span>` : soon ? 'Time to head in' : 'Shift starts soon'}</p><p class="num">${rel(x.S)}, ${span(x.S, x.E)}${x.t ? ' · ' + esc(x.t) : ''}</p><p class="muted small">${s.commute} min drive, ${s.arrive} min early.${lc && lc.t > n.getTime() ? ` Last caffeine by ${ft(lc.t)}.` : ''}</p>${planNowLine(n)}</div></div></div>`;
+    hero = `<div class="card"><div class="hero">${ring(p, fdur(until), soon ? 'until start' : 'until shift')}<div><p class="big">${lv > n ? `Leave by <span class="num">${ft(lv)}</span>` : soon ? 'Time to head in' : 'Shift starts soon'}</p><p class="num">${rel(x.S)}<br>${spanS(x.S, x.E)}</p>${x.t ? `<p>${esc(x.t)}</p>` : ''}</div></div><div class="facts"><p>${IC.clock}<span>${s.commute} min drive, ${s.arrive} min early</span></p>${lc && lc.t > n.getTime() ? `<p>${IC.cup}<span>Last caffeine by ${ft(lc.t)}</span></p>` : ''}${planNowLine(n)}</div></div>`;
   } else {
     const ns = nextMainSleep(n), pe = ph.x;
-    hero = `<div class="card"><h2><span class="t">${IC.bed}Day off</span></h2><p class="big" style="margin:0 0 4px">Next shift: ${rel(pe.S)}</p><p class="num" style="margin:0 0 8px">${span(pe.S, pe.E)}${pe.t ? ' · ' + esc(pe.t) : ''}</p>
+    hero = `<div class="card"><h2><span class="t">${IC.bed}Day off</span></h2><p class="big" style="margin:0 0 4px">Next shift: ${rel(pe.S)}</p><p class="num" style="margin:0 0 8px">${spanS(pe.S, pe.E)}${pe.t ? ' · ' + esc(pe.t) : ''}</p>
     <p class="small" style="margin:0">${ns.now ? `Planned sleep until ${ft(ns.now.e)}.` : `Next sleep: <b class="num">${relw(new Date(ns.b))}${ft(ns.b)}</b>${ns.from === 'bed' ? ' (your usual bedtime)' : ''}.`}</p></div>`;
   }
   const bd = backupDue(n);
@@ -673,24 +800,24 @@ function cafCard(n) {
   else {
     const lc = ns.b - s.cafGap * H, sleepTxt = ns.from === 'bed' ? 'usual bedtime' : 'planned sleep', when = relw(new Date(ns.b)) + ft(ns.b);
     call = lc > t
-      ? `Last call for caffeine: <b class="num">${ft(lc)}</b> <span class="muted">(in ${fdur(lc - t)}), ${s.cafGap} h before your ${sleepTxt}, ${when}.</span>`
+      ? `Last call <b class="num">${ft(lc)}</b> <span class="muted">(in ${fdur(lc - t)}), ${s.cafGap} h before your ${sleepTxt}</span>`
       : `<span class="muted">Your ${sleepTxt} starts ${when}, so caffeine from here on may cut into it.</span>`;
   }
-  return `<section class="card" aria-label="Caffeine"><h2><span class="t">${IC.cup}Caffeine</span><button class="ib sm" data-a="cafInfo" aria-expanded="${ui.cafInfo}" aria-controls="cafnote" aria-label="About the caffeine numbers">i</button></h2>
+  return `<section class="card" aria-label="Caffeine"><h2><span class="t">${IC.cup}Caffeine</span><button class="ib sm" data-a="cafInfo" aria-expanded="${ui.cafInfo}" aria-controls="cafnote" aria-label="About the caffeine numbers"><span aria-hidden="true">i</span></button></h2>
   <div class="cafk"><div class="kpi">${total} <small>of ${s.caf} mg</small></div><span class="muted small num">since ${relw(new Date(cs))}${ft(cs)}</span></div>
   <div class="meter${total > s.caf ? ' over' : ''}"><i style="width:${clamp(pct, 0, 100)}%"></i></div>
   ${total > s.caf ? `<p class="small bad" style="margin:0 0 8px">Over the limit you set.</p>` : ''}
   <p class="small" style="margin:0 0 10px">${call}</p>
-  <div class="row">${drinks().map((d, i) => `<button class="chip" data-a="caf" data-i="${i}">${esc(d.n)} <span class="muted">+${d.mg}</span></button>`).join('')}<button class="chip" data-a="cafOther" aria-expanded="${ui.cafOpen}">Other</button></div>
+  <div class="drinks">${drinks().map((d, i) => `<button class="chip" data-a="caf" data-i="${i}">${esc(d.n)} <span class="muted">+${d.mg}</span></button>`).join('')}<button class="chip" data-a="cafOther" aria-expanded="${ui.cafOpen}">Other</button></div>
   <div class="inline" style="margin-top:8px" ${ui.cafOpen ? '' : 'hidden'}><input id="cafmg" type="number" inputmode="numeric" min="1" max="1000" placeholder="mg, from the label" value="${esc(ui.cafDraft)}"><button class="btn pri" data-a="cafAdd">Add</button></div>
-  ${logs.length ? `<ul class="list" style="margin-top:10px">${logs.map(l => `<li><span class="num">${ft(l.at)} · ${l.mg} mg${l.n ? ' · ' + esc(l.n) : ''}</span><button class="x" aria-label="Remove ${l.mg} mg at ${ft(l.at)}" data-a="rmlog" data-id="${esc(l.id)}">×</button></li>`).join('')}</ul>` : ''}
+  ${logs.length ? `<ul class="list" style="margin-top:10px">${logs.map(l => `<li class="log"><span>${l.n ? esc(l.n) : 'Caffeine'} <span class="muted num">${ft(l.at)}</span></span><span class="num amt">${l.mg} mg</span><button class="x" aria-label="Remove ${l.mg} mg at ${ft(l.at)}" data-a="rmlog" data-id="${esc(l.id)}">×</button></li>`).join('')}</ul>` : ''}
   <p class="note" id="cafnote" ${ui.cafInfo ? '' : 'hidden'}>Counted from when your last planned sleep ended, or from the start of your shift. Amounts are typical figures; check your drink's label. Energy drinks vary too much to guess. ${s.cafGap === 6 ? 'Last call is 6 h before sleep: Drake et al. 2013 found 400 mg of caffeine 6 h before bed still cut sleep.' : `Last call is the ${s.cafGap} h you set (the 6 h default comes from Drake et al. 2013).`} Set your own limit in Settings: the FDA cites 400 mg a day for most healthy adults, and less is advised in pregnancy, so ask your clinician.</p></section>`;
 }
 function waterCard(n) {
   const t = n.getTime(), g = st.set.water;
   const c = st.logs.filter(l => l.k === 'w' && l.at > t - 24 * H && l.at <= t).length;
   return `<section class="card" aria-label="Water"><h2><span class="t">${IC.drop}Water, last 24 h</span><span class="muted small num">${c} of ${g} cups</span></h2>
-  <div class="cups" aria-hidden="true">${Array.from({ length: Math.max(g, c) }, (_, i) => `<i class="${i < c ? 'f' : ''}"></i>`).join('')}</div>
+  <div class="cups" style="--n:${clamp(Math.max(g, c), 6, 10)}" aria-hidden="true">${Array.from({ length: Math.max(g, c) }, (_, i) => `<i class="${i < c ? 'f' : ''}"></i>`).join('')}</div>
   <div class="row"><button class="btn" data-a="water">+ 1 cup</button><button class="btn quiet" data-a="waterUndo" ${c ? '' : 'disabled'}>Undo</button></div></section>`;
 }
 function vSleep() {
@@ -703,17 +830,21 @@ function vSleep() {
     const pos = (x, y) => { const l = (Math.max(x, A) - A) / W * 100, r = (Math.min(y, B) - A) / W * 100; return `left:${l.toFixed(2)}%;width:${Math.max(r - l, .6).toFixed(2)}%`; };
     const segs = [];
     const items = [];
-    for (const x of list) if (x.S < b && a < x.E) { segs.push(`<i class="w" style="${pos(x.S.getTime(), x.E.getTime())}"></i>`); if (x.S >= a) items.push({ b: x.S.getTime(), h: `<li><span class="dot" style="background:var(--shift)"></span><span><b>Shift</b> ${span(x.S, x.E)}${x.t ? ' · ' + esc(x.t) : ''}</span></li>` }); }
+    for (const x of list) if (x.S < b && a < x.E) { segs.push(`<i class="w" style="${pos(x.S.getTime(), x.E.getTime())}"></i>`); if (x.S >= a) items.push({ b: x.S.getTime(), h: `<li><span class="dot" style="background:var(--shift)"></span><span><b>Shift</b>${x.t ? ' · ' + esc(x.t) : ''}</span><span class="at">${spanS(x.S, x.E)}</span></li>` }); }
     for (const v of p) if (v.k === 'gap') {
       if (v.b >= A && v.b < B) items.push({ b: v.b, h: `<li class="warn"><span class="dot" style="background:var(--bad)"></span><span>${esc(v.txt)}</span></li>` });
     } else if (v.b < B && A < v.e) {
       segs.push(`<i class="${v.k === 'nap' ? 'n' : v.k === 'rec' ? 'r' : 's'}" style="${pos(v.b, v.e)}"></i>`);
-      if (v.b >= A) items.push({ b: v.b, h: `<li><span class="dot" style="background:var(${v.k === 'nap' ? '--nap' : '--slp'})"></span><span><b>${esc(v.txt)}</b> ${span(v.b, v.e)} · ${fdur(v.e - v.b)}${v.k === 'rec' ? ' · If you feel too sleepy to drive or stay awake safely, nap longer or get a ride.' : ''}${v.short ? ` <span class="warn">· shorter than your ${st.set.sleep} h; a nap before your next shift can help</span>` : ''}</span></li>` });
+      if (v.b >= A) items.push({ b: v.b, h: `<li><span class="dot" style="background:var(${v.k === 'nap' ? '--nap' : '--slp'})"></span><span><b>${esc(v.txt)}</b><span class="sub">${fdur(v.e - v.b)}${v.k === 'rec' ? ' · If you feel too sleepy to drive or stay awake safely, nap longer or get a ride.' : ''}${v.short ? ` <span class="warn">· shorter than your ${st.set.sleep} h; a nap before your next shift can help</span>` : ''}</span></span><span class="at">${spanS(v.b, v.e)}</span></li>` });
     }
-    for (const c of cafs) if (c.b >= A && c.b < B) { segs.push(`<i class="c" style="left:${((c.b - A) / W * 100).toFixed(2)}%"></i>`); items.push({ b: c.b, h: `<li><span class="dot" style="background:var(--ink);width:4px"></span><span>Caffeine last call ${ft(c.b)}</span></li>` }); }
+    for (const c of cafs) if (c.b >= A && c.b < B) { segs.push(`<i class="c" style="left:${((c.b - A) / W * 100).toFixed(2)}%"></i>`); items.push({ b: c.b, h: `<li><span class="dot" style="background:var(--ink);width:4px"></span><span>Caffeine last call</span><span class="at">${ft(c.b)}</span></li>` }); }
     if (i === 0) segs.push(`<i class="now" style="left:${((t - A) / W * 100).toFixed(2)}%" title="Now"></i>`);
     items.sort((x, y) => x.b - y.b);
     const busy = segs.length > (i === 0 ? 1 : 0);
+    if (!busy && !items.length) { // nothing planned: one line, no empty bar
+      html += `<div class="day free"><h3><span>${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : fday(a)}</span><span class="muted small">Off. Usual bedtime ${ft(at(a, bedT()))}</span></h3></div>`;
+      continue;
+    }
     html += `<div class="day"><h3><span>${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : fday(a)}</span><span class="muted small">${i < 2 ? fday(a) : ''}</span></h3>
     <div class="tl" role="img" aria-label="Timeline for ${fday(a)}">${segs.join('')}</div>
     <div class="ticks" aria-hidden="true">${[0, 6, 12, 18, 24].map(h => { const pc = (new Date(a.getFullYear(), a.getMonth(), a.getDate(), h).getTime() - A) / W * 100; return `<span style="left:${pc.toFixed(2)}%;transform:translateX(${h === 0 ? '0' : h === 24 ? '-100%' : '-50%'})">${fshort(pad(h % 24) + ':00')}</span>`; }).join('')}</div>
@@ -851,9 +982,9 @@ function vShifts() {
     const hn = holName(k), pay = isPay(k), om = mi.off[k], dues = mi.due[k] || [], deads = mi.dead[k] || [], wn = rw.cells.has(k);
     for (const [id, on] of [['hol*', hn], ['pay', pay], ['off', om], ['due', dues.length], ['dead', deads.length], ['rest', wn]]) if (on) used.add(id);
     for (const x of xs) for (const g of tg(x)) used.add(g);
-    const lab = xs.map(x => { const c = tg(x).filter(g => g !== 'cx').map(g => TAGS.find(t => t[0] === g)[2].replace('ON CALL', 'CALL')).join(' '), l = esc(x.t ? x.t : fshort(x.s.slice(11))) + (c ? ' ' + c : ''); return isCx(x) ? `<s>${l}</s>` : l; }).join(' ');
+    const lab = xs.map(x => { const c = tg(x).filter(g => g !== 'cx').map(g => TAGS.find(t => t[0] === g)[2].replace('ON CALL', 'CALL')).join(' '), l = fshort(x.s.slice(11)), nt = c || esc(cellNote(x.t || '')); return `<span class="ln">${isCx(x) ? `<s>${l}</s>` : l}</span>` + (nt ? `<small${c ? '' : ' class="ln"'}>${nt}</small>` : ''); }).join(' ');
     const gl = [hn ? '<b class="g hol">&#9733;</b>' : '', om ? `<b class="g off">${OFFS[om.t]}</b>` : '', pay ? '<b class="g pay">$</b>' : '', dues.length ? '<b class="g due">!</b>' : '', deads.length ? '<b class="g dead">&#9670;</b>' : '', wn ? '<b class="g warn">&#9650;</b>' : ''].filter(Boolean).join('');
-    const aria = `${fday(d)}${xs.length ? ', ' + xs.map(x => span(x.S, x.E) + (isCx(x) ? ' called off' : '') + (isCall(x) ? ' on call' : '') + (tg(x).includes('chg') ? ' charge' : '') + (tg(x).includes('ot') ? ' overtime' : '') + (tg(x).includes('hol') ? ' holiday' : '')).join(', ') : ', no shift'}${hn ? ', holiday: ' + hn : ''}${pay ? ', payday' : ''}${om ? ', time off: ' + om.t : ''}${dues.length ? ', due: ' + dues.map(z => z.t).join(', ') : ''}${deads.length ? ', schedule deadline: ' + deads.map(z => z.t).join(', ') : ''}${wn ? ', rest warning' : ''}`;
+    const aria = `${fday(d)}${xs.length ? ', ' + xs.map(x => span(x.S, x.E) + (isCx(x) ? ' called off' : '') + (isCall(x) ? ' on call' : '') + (tg(x).includes('chg') ? ' charge' : '') + (tg(x).includes('ot') ? ' overtime' : '') + (tg(x).includes('hol') ? ' holiday' : '') + (x.t ? ', note: ' + x.t : '')).join(', ') : ', no shift'}${hn ? ', holiday: ' + hn : ''}${pay ? ', payday' : ''}${om ? ', time off: ' + om.t : ''}${dues.length ? ', due: ' + dues.map(z => z.t).join(', ') : ''}${deads.length ? ', schedule deadline: ' + deads.map(z => z.t).join(', ') : ''}${wn ? ', rest warning' : ''}`;
     cal += `<button data-a="day" data-d="${k}" class="${d.getMonth() !== m - 1 ? 'out ' : ''}${k === todayK ? 'today ' : ''}${xs.length ? 'has ' : ''}${pay ? 'pay ' : ''}${hn ? 'hol ' : ''}${om ? 'off ' : ''}${night ? 'night' : ''}" aria-label="${esc(aria)}"><span>${d.getDate()}</span>${xs.length ? `<em>${lab}</em>` : ''}${gl ? `<span class="mks" aria-hidden="true">${gl}</span>` : ''}</button>`;
   }
   cal += `</div>`;
@@ -876,10 +1007,10 @@ function vShifts() {
   const mt = totals(first, new Date(y, m, 1));
   const upcoming = shifts().filter(x => x.E > n).slice(0, 8);
   const notes = comingNotes(n);
-  const rows = upcoming.map(x => { const cx = isCx(x); return `<li><span>${cx ? '<s>' : ''}<b>${rel(x.S)}</b> <span class="num">${span(x.S, x.E)}</span>${x.t ? ' · ' + esc(x.t) : ''}${cx ? '</s>' : ''} ${tagBdg(x)}<br><span class="muted small">${cx ? 'Called off' : isCall(x) ? fh(x.E - x.S) + ' · not counted' : fh(Math.max(0, x.E - x.S - s.brk * M))}${!cx && x.S <= n ? ' · on now' : ''}</span></span><button class="btn" data-a="edit" data-id="${esc(x.id)}">Edit</button></li>`; }).join('');
-  return `<div class="card"><div class="row sp" style="margin-bottom:10px"><button class="ib" data-a="mon" data-n="-1" aria-label="Previous month">‹</button><h2 style="margin:0">${MONL[m - 1]} ${y}</h2><button class="ib" data-a="mon" data-n="1" aria-label="Next month">›</button></div>
+  const rows = upcoming.map(x => { const cx = isCx(x); return `<li class="up"><span>${cx ? '<s>' : ''}<b>${rel(x.S)}</b> ${x.t ? '· ' + esc(x.t) : ''} ${tagBdg(x)}<span class="num">${spanS(x.S, x.E)}</span>${cx ? '</s>' : ''}<span class="muted small hrs">${cx ? 'Called off' : isCall(x) ? fh(x.E - x.S) + ' · not counted' : fh(Math.max(0, x.E - x.S - s.brk * M))}${!cx && x.S <= n ? ' · on now' : ''}</span></span><button class="btn" data-a="edit" data-id="${esc(x.id)}">Edit</button></li>`; }).join('');
+  return `<div class="card calc"><div class="row sp" style="margin-bottom:8px"><button class="ib" data-a="mon" data-n="-1" aria-label="Previous month">‹</button><h2 style="margin:0">${MONL[m - 1]} ${y}</h2><button class="ib" data-a="mon" data-n="1" aria-label="Next month">›</button></div>
   ${fill}${cal}${legend}
-  <div class="row" style="margin-top:12px">${ui.fill ? '' : `<button class="btn pri" data-a="add">Add shift</button><button class="btn" data-a="fill">Fill schedule</button>`}${ui.ym !== dk(n).slice(0, 7) ? `<button class="btn" data-a="thisMonth">This month</button>` : ''}</div></div>
+  <div class="row act" style="margin-top:16px">${ui.fill ? '' : `<button class="btn pri" data-a="add">Add shift</button><button class="btn" data-a="fill">Fill schedule</button>`}${ui.ym !== dk(n).slice(0, 7) ? `<button class="btn" data-a="thisMonth">This month</button>` : ''}</div></div>
   <section class="card"><h2>Hours</h2><div class="tot">
   ${totRow(`This week, ${MON[ws.getMonth()]} ${ws.getDate()}–${MON[addD(we, -1).getMonth()]} ${addD(we, -1).getDate()}`, wk, s.target)}
   ${pay}
@@ -907,9 +1038,9 @@ function vPrefs() {
   const num = (k, label, min, max, step) => fld('s_' + k, label, `<input type="number" id="s_${k}" data-set="${k}" min="${min}" max="${max}" step="${step}" value="${s[k]}" inputmode="decimal">`);
   return `<section class="card"><h2>Display</h2>
   ${fld('s_h24', 'Clock', `<select id="s_h24" data-set="h24"><option value="auto" ${s.h24 === null ? 'selected' : ''}>Phone setting</option><option value="12" ${s.h24 === false ? 'selected' : ''}>12-hour (7:30 PM)</option><option value="24" ${s.h24 === true ? 'selected' : ''}>24-hour (19:30)</option></select>`)}
-  <label class="f row sp" style="flex-wrap:nowrap"><span style="margin:0;font-size:16px;color:var(--ink)">Red night-vision mode<br><span class="small muted">All red on black, for a dark unit or bedroom.</span></span><input type="checkbox" id="s_red" data-set="red" ${s.red ? 'checked' : ''} style="width:28px;height:28px;flex:none;accent-color:var(--acc)"></label></section>
+  <label class="tkrow" style="padding-bottom:0"><span>Red night-vision mode<br><span class="small muted">All red on black, for a dark unit or bedroom.</span></span><input type="checkbox" id="s_red" data-set="red" ${s.red ? 'checked' : ''}></label></section>
   <section class="card"><h2>Shift presets</h2>
-  ${s.presets.map((p, i) => `<div style="border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px"><div style="display:flex;gap:8px;align-items:flex-end;margin-bottom:8px"><label class="f" style="margin:0;flex:1"><span>Name</span><input type="text" id="p_n${i}" data-pre="${i}" data-k="n" value="${esc(p.n)}" maxlength="16"></label><button class="x" data-a="rmPre" data-i="${i}" aria-label="Remove preset ${esc(p.n)}" ${s.presets.length < 2 ? 'disabled' : ''}>×</button></div><div class="grid2"><label class="f" style="margin:0"><span>Start</span><input type="time" id="p_s${i}" data-pre="${i}" data-k="s" value="${p.s}"></label><label class="f" style="margin:0"><span>End</span><input type="time" id="p_e${i}" data-pre="${i}" data-k="e" value="${p.e}"></label></div></div>`).join('')}
+  ${s.presets.map((p, i) => `<div class="preset"><div style="display:flex;gap:8px;align-items:flex-end;margin-bottom:8px"><label class="f" style="margin:0;flex:1"><span>Name</span><input type="text" id="p_n${i}" data-pre="${i}" data-k="n" value="${esc(p.n)}" maxlength="16"></label><button class="x" data-a="rmPre" data-i="${i}" aria-label="Remove preset ${esc(p.n)}" ${s.presets.length < 2 ? 'disabled' : ''}>×</button></div><div class="grid2"><label class="f" style="margin:0"><span>Start</span><input type="time" id="p_s${i}" data-pre="${i}" data-k="s" value="${p.s}"></label><label class="f" style="margin:0"><span>End</span><input type="time" id="p_e${i}" data-pre="${i}" data-k="e" value="${p.e}"></label></div></div>`).join('')}
   <button class="btn" data-a="addPre" ${s.presets.length >= 8 ? 'disabled' : ''}>Add preset</button></section>
   <section class="card"><h2>Sleep plan</h2><div class="grid2">
   ${num('sleep', 'Sleep you need (hours)', 4, 12, 0.5)}
@@ -1056,10 +1187,20 @@ function render() {
   $('nav').hidden = setup;
   $('redBtn').setAttribute('aria-pressed', String(!!st.set.red));
   $('view').innerHTML = setup ? vSetup() : VIEWS[ui.view]();
+  fitCal();
   if ($('bk') && keepBk) $('bk').value = keepBk;
   document.querySelectorAll('nav a').forEach(a => { if (a.dataset.v === ui.view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $('gear').setAttribute('aria-current', ui.view === 'prefs' ? 'page' : 'false');
   if (pendingFocus) { try { const el = document.querySelector(pendingFocus); pendingFocus = ''; if (el) el.focus({ preventScroll: true }); } catch (_) { pendingFocus = ''; } }
+}
+// Calendar labels are measured in the phone's own font: one too wide for its square is made smaller, and a note that would get tiny reads Note.
+function fitCal() {
+  document.querySelectorAll('.cal .ln').forEach(e => {
+    const room = e.closest('button').clientWidth - 2, w = e.getBoundingClientRect().width;
+    if (room <= 0 || w <= room) return;
+    const f = Math.floor(parseFloat(getComputedStyle(e).fontSize) * room / w * 10) / 10;
+    if (e.tagName === 'SMALL' && f < 9.5) e.textContent = 'Note'; else e.style.fontSize = f + 'px';
+  });
 }
 function route() {
   const h = location.hash.slice(1);
@@ -1288,6 +1429,8 @@ document.addEventListener('keydown', e => {
   }
 });
 addEventListener('hashchange', route);
+let lastW = window.innerWidth;
+addEventListener('resize', () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; if (ui.view === 'shifts' && !dr) render(); }); // refit the calendar after turning the phone, not when Safari's toolbar slides away
 addEventListener('storage', e => {
   if (e.key !== KEY && e.key !== null) return; // null means the whole store was cleared in another tab
   st = load();
