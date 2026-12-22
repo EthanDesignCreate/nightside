@@ -25,14 +25,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 a{color:var(--acc)}
-.wrap{max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+html{scroll-padding:calc(88px + env(safe-area-inset-top)) 0 calc(84px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
 header .hb{display:flex;gap:8px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 10px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:4;margin:0 -16px;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;background:var(--bg)}
 header h1{font-size:20px;line-height:1.1;margin:0;font-weight:800;letter-spacing:.01em}
 header h1 span{color:var(--acc)}
 .clock{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
 .ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--pan);display:grid;place-items:center}
 .ib svg{width:22px;height:22px}
+#redBtn{width:auto;padding:0 12px 0 9px;display:flex;align-items:center;gap:5px;font-size:14px;font-weight:700}
+#redBtn svg{color:#ff5a4c}
+#redBtn[aria-pressed=true] .lamp{fill:currentColor}
 .bar-msg{background:var(--pan2);border:1px solid var(--bad);color:var(--ink);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px}
 .card{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 12px}
 .card h2{font-size:15px;margin:0 0 10px;font-weight:700;display:flex;align-items:center;gap:8px;justify-content:space-between}
@@ -52,6 +56,14 @@ header h1 span{color:var(--acc)}
 .ring .mid span{font-size:13px;color:var(--mute)}
 .hero p{margin:0 0 4px}
 .hero .big{font-size:18px;font-weight:700;line-height:1.25}
+.nextup{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:12px;border-radius:12px;background:var(--pan2);font-size:16px;line-height:1.35;font-weight:700}
+.nextup svg{width:20px;height:20px;flex:none;color:var(--acc)}
+.nextup .muted{font-weight:500}
+.late{margin-top:14px}
+.late div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.btn.quiet{background:none;border-color:transparent;color:var(--mute)}
+.cafk{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px}
+.nsl .kpi{margin:2px 0 4px}
 .btn{min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--pan2);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn.pri{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
 .btn.dng{border-color:var(--bad);color:var(--bad)}
@@ -84,13 +96,14 @@ header h1 span{color:var(--acc)}
 .list li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
 .list li:first-child{border-top:0}
 .x{width:44px;height:44px;border:0;background:none;color:var(--mute);border-radius:10px;font-size:20px}
-input[type=text],input[type=number],input[type=time],input[type=date],select,textarea{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;font-size:16px;width:100%}
-input[type=time],input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left}
-input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
-textarea{min-height:110px;font-size:14px;font-family:ui-monospace,Consolas,monospace}
+input[type=text],input[type=number],input[type=time],input[type=date],select,textarea{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:0 10px;height:48px;font-size:16px;line-height:1.5;width:100%;margin:0}
+input[type=text],input[type=number],select{display:block}
+input[type=time],input[type=date]{-webkit-appearance:none;appearance:none;display:flex;align-items:center;min-width:0;max-width:100%;text-align:left}
+input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:0;line-height:1.5}
+textarea{height:auto;min-height:110px;padding:10px;font-size:14px;font-family:ui-monospace,Consolas,monospace}
 label.f{display:block;margin:0 0 12px}
 label.f>span{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px;align-items:end}
 .inline{display:flex;gap:8px;align-items:center}
 .inline input,.inline select{width:auto;flex:1}
 /* sleep */
@@ -119,18 +132,21 @@ label.f>span{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .cal .dh{text-align:center;font-size:12px;color:var(--mute);padding:2px 0}
 .cal button{min-height:58px;border-radius:10px;border:1px solid transparent;background:var(--pan2);padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;font-variant-numeric:tabular-nums}
-.cal button.out{opacity:.4}
 .cal button.today{border-color:var(--ink)}
 .cal button.has{background:color-mix(in srgb,var(--acc) 22%,var(--pan2))}
 .cal button.has.night{background:color-mix(in srgb,var(--slp) 26%,var(--pan2))}
 .cal button em{font-style:normal;font-size:12px;font-weight:700;color:var(--acc);line-height:1.15;max-width:100%;overflow:hidden;white-space:normal;overflow-wrap:anywhere;text-align:center}
 .cal button.night em{color:var(--nap)}
+:root[data-red] .cal button em{color:#ff8a7e}
+.cal button.out{color:var(--mute);background:none}
+.cal button.out.has{background:none;border-color:var(--line)}
 .cal button.pay{box-shadow:inset 0 -4px 0 var(--pay)}
 .cal button.off{background-image:repeating-linear-gradient(135deg,transparent 0 4px,color-mix(in srgb,var(--mute) 30%,transparent) 4px 6px)!important}
 .cal em s{text-decoration-thickness:2px}
 .mks{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;font-size:11px;line-height:1.1;font-weight:800}
 .g{font-weight:800}
 .g.hol{color:var(--hol)}.g.pay{color:var(--pay)}.g.due{color:var(--due)}.g.dead{color:var(--dead)}.g.warn{color:var(--bad)}.g.off{color:var(--mute)}
+.mks .g.off{color:var(--ink)}
 .bdg{display:inline-block;font-size:11px;font-weight:800;line-height:1.3;border:1px solid var(--mute);border-radius:6px;padding:0 4px;margin-left:4px;white-space:nowrap}
 .legend i.hatch{background:repeating-linear-gradient(135deg,transparent 0 3px,var(--mute) 3px 4px);border:1px solid var(--mute)}
 .tkrow{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:44px;margin:0 0 10px}
@@ -146,9 +162,10 @@ nav a svg{width:22px;height:22px}
 nav a[aria-current=page]{color:var(--acc);background:var(--pan)}
 /* sheet */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--pan);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet{background:var(--pan);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;width:100%;max-width:560px;max-height:calc(100vh - 80px - env(safe-area-inset-top));max-height:calc(100dvh - 80px - env(safe-area-inset-top));overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 .sheet h2{margin:0 0 12px;font-size:18px}
-.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--pan2);border:1px solid var(--acc);color:var(--ink);padding:10px 14px;border-radius:12px;z-index:20;max-width:calc(100% - 32px);font-size:14px}
+/* messages sit over the app name in the sticky header, the one spot that never holds a control */
+.toast{position:fixed;left:max(10px,calc(50% - 270px));right:calc(max(16px,50% - 264px) + 142px);top:calc(6px + env(safe-area-inset-top));min-height:58px;display:flex;align-items:center;background:var(--pan2);border:1px solid var(--acc);color:var(--ink);padding:4px 10px;border-radius:12px;z-index:20;font-size:13px;line-height:1.25;pointer-events:none}
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
 .empty{text-align:center;padding:12px 4px}
 .empty p{margin:0 0 12px}
@@ -166,8 +183,8 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
       <h1>Night<span>side</span></h1>
       <div class="clock" id="clock"></div>
     </div>
-    <div class="hb"><button class="ib" id="redBtn" data-a="red" aria-label="Red night-vision mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
-    <a class="ib" href="#prefs" aria-label="Settings" id="gear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.9 1.9M17.5 17.5l1.9 1.9M2.5 12h2.6M18.9 12h2.6M4.6 19.4l1.9-1.9M17.5 6.5l1.9-1.9"/></svg></a></div>
+    <div class="hb"><button class="ib" id="redBtn" title="Red night-vision mode" data-a="red" aria-label="Red night-vision mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="lamp" d="M8.5 16.5c0-2-2.7-3.4-2.7-7a6.2 6.2 0 0 1 12.4 0c0 3.6-2.7 5-2.7 7Z"/><path d="M9.3 19.3h5.4M10.6 21.9h2.8"/></svg>Red</button>
+    <a class="ib" href="#prefs" aria-label="Settings" id="gear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M10.3 5.1L10.6 2.4L13.4 2.4L13.7 5.1L15.7 5.9L17.8 4.2L19.8 6.2L18.1 8.3L18.9 10.3L21.6 10.6L21.6 13.4L18.9 13.7L18.1 15.7L19.8 17.8L17.8 19.8L15.7 18.1L13.7 18.9L13.4 21.6L10.6 21.6L10.3 18.9L8.3 18.1L6.2 19.8L4.2 17.8L5.9 15.7L5.1 13.7L2.4 13.4L2.4 10.6L5.1 10.3L5.9 8.3L4.2 6.2L6.2 4.2L8.3 5.9Z"/></svg></a></div>
   </header>
   <div id="msg" class="bar-msg" role="status" hidden></div>
   <main id="view"></main>
@@ -408,7 +425,7 @@ function save() {
 const SAVE_ERR = 'Your last change could not be saved on this device (storage is full or blocked).';
 
 let st = load();
-const ui = { view: 'tonight', ym: '', fill: false, fp: 0, cafOpen: false, cafDraft: '', adv: false, cafInfo: false, setup: null };
+const ui = { view: 'tonight', ym: '', fill: false, fp: 0, cafOpen: false, cafDraft: '', adv: false, cafInfo: false, how: false, setup: null };
 
 /* ---------- formatting ---------- */
 const h24 = () => st.set.h24 !== null ? st.set.h24 : /h2[34]/.test(new Intl.DateTimeFormat([], { hour: 'numeric' }).resolvedOptions().hourCycle || '');
@@ -550,6 +567,7 @@ const holName = k => st.set.track.hol ? holidays(+k.slice(0, 4))[k] || '' : '';
 const IC = {
   cup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9ZM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></svg>',
   drop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Z"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
   bed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/></svg>'
 };
 
@@ -592,8 +610,9 @@ function backupDue(n) {
   const d = dayN(P(a), n);
   return d >= 14 ? { days: d, never: !s.bk } : null;
 }
+const lateDue = (ph, n) => ph.k === 'after' || (ph.k === 'during' && ph.x.E - n <= H); // "Stayed late?" shows in the last hour of a shift and after it
 function lateRow(x) {
-  return `<div class="row" style="margin-top:10px"><span class="small muted">Stayed late?</span>${[15, 30, 60].map(m => `<button class="chip" data-a="late" data-m="${m}" data-id="${esc(x.id)}">+${m} min</button>`).join('')}</div>`;
+  return `<div class="late"><span class="small muted">Stayed late?</span><div>${[15, 30, 60].map(m => `<button class="chip" data-a="late" data-m="${m}" data-id="${esc(x.id)}">+${m} min</button>`).join('')}</div></div>`;
 }
 function planNowLine(n) {
   const t = n.getTime(), p = plan().filter(v => v.k !== 'gap');
@@ -611,8 +630,9 @@ function vTonight() {
       : `<div class="card empty"><p><b>No upcoming shifts.</b></p><p class="muted">Your last shift ended ${rel(ph.last.E).toLowerCase()} at ${ft(ph.last.E)}.</p><a class="btn pri" href="#shifts">Add shifts</a></div>`;
   } else if (ph.k === 'during') {
     const p = (n - x.S) / (x.E - x.S), lc = lastCaf(n);
-    const step = lc && lc.t > n.getTime() && lc.t < x.E.getTime() ? `Last caffeine by <b class="num">${ft(lc.t)}</b> (in ${fdur(lc.t - n.getTime())}).` : `Shift ends at <b class="num">${ft(x.E)}</b>, then a ${s.commute} min drive home.`;
-    hero = `<div class="card"><div class="hero">${ring(p, fdur(x.E - n), 'left')}<div><p class="big">On shift${x.t ? ' · ' + esc(x.t) : ''}</p><p class="num">${span(x.S, x.E)}</p><p class="muted small num">${Math.floor(p * 100)}% done · ${fdur(n - x.S)} in</p></div></div><p class="small" style="margin:12px 0 0"><b>Next:</b> ${step}</p>${lateRow(x)}</div>`;
+    const caf = lc && lc.t > n.getTime() && lc.t < x.E.getTime();
+    const step = caf ? `Last caffeine by <b class="num">${ft(lc.t)}</b> <span class="muted num">(in ${fdur(lc.t - n.getTime())})</span>` : `Shift ends at <b class="num">${ft(x.E)}</b><span class="muted">, then a ${s.commute} min drive home</span>`;
+    hero = `<div class="card"><div class="hero">${ring(p, fdur(x.E - n), 'left')}<div><p class="big">On shift${x.t ? ' · ' + esc(x.t) : ''}</p><p class="num">${span(x.S, x.E)}</p><p class="muted small num">${Math.floor(p * 100)}% done · ${fdur(n - x.S)} in</p></div></div><p class="nextup">${caf ? IC.cup : IC.clock}<span><b>Next:</b> ${step}</span></p>${lateDue(ph, n) ? lateRow(x) : ''}</div>`;
   } else if (ph.k === 'after') {
     const ns = nextMainSleep(n);
     hero = `<div class="card"><h2><span class="t">${IC.bed}Heading home</span><span class="muted small num">ended ${ft(x.E)}</span></h2><p class="big" style="margin:0 0 6px">Shift done.</p>
@@ -656,8 +676,8 @@ function cafCard(n) {
       ? `Last call for caffeine: <b class="num">${ft(lc)}</b> <span class="muted">(in ${fdur(lc - t)}), ${s.cafGap} h before your ${sleepTxt}, ${when}.</span>`
       : `<span class="muted">Your ${sleepTxt} starts ${when}, so caffeine from here on may cut into it.</span>`;
   }
-  return `<section class="card" aria-label="Caffeine"><h2><span class="t">${IC.cup}Caffeine since ${relw(new Date(cs))}${ft(cs)}</span><span class="sl"><span class="muted small num">limit ${s.caf} mg</span><button class="ib sm" data-a="cafInfo" aria-expanded="${ui.cafInfo}" aria-controls="cafnote" aria-label="About the caffeine numbers">i</button></span></h2>
-  <div class="kpi">${total} <small>mg</small></div>
+  return `<section class="card" aria-label="Caffeine"><h2><span class="t">${IC.cup}Caffeine</span><button class="ib sm" data-a="cafInfo" aria-expanded="${ui.cafInfo}" aria-controls="cafnote" aria-label="About the caffeine numbers">i</button></h2>
+  <div class="cafk"><div class="kpi">${total} <small>of ${s.caf} mg</small></div><span class="muted small num">since ${relw(new Date(cs))}${ft(cs)}</span></div>
   <div class="meter${total > s.caf ? ' over' : ''}"><i style="width:${clamp(pct, 0, 100)}%"></i></div>
   ${total > s.caf ? `<p class="small bad" style="margin:0 0 8px">Over the limit you set.</p>` : ''}
   <p class="small" style="margin:0 0 10px">${call}</p>
@@ -671,13 +691,13 @@ function waterCard(n) {
   const c = st.logs.filter(l => l.k === 'w' && l.at > t - 24 * H && l.at <= t).length;
   return `<section class="card" aria-label="Water"><h2><span class="t">${IC.drop}Water, last 24 h</span><span class="muted small num">${c} of ${g} cups</span></h2>
   <div class="cups" aria-hidden="true">${Array.from({ length: Math.max(g, c) }, (_, i) => `<i class="${i < c ? 'f' : ''}"></i>`).join('')}</div>
-  <div class="row"><button class="btn pri" data-a="water">+ 1 cup</button><button class="btn" data-a="waterUndo" ${c ? '' : 'disabled'}>Undo</button></div></section>`;
+  <div class="row"><button class="btn" data-a="water">+ 1 cup</button><button class="btn quiet" data-a="waterUndo" ${c ? '' : 'disabled'}>Undo</button></div></section>`;
 }
 function vSleep() {
   const n = now(), t = n.getTime(), list = active(), p = plan(), d0 = day0(n);
   if (!list.length) return `<div class="card empty"><p><b>Your sleep plan builds itself from your shifts.</b></p><p class="muted">Add your next few shifts and Nightside lays out when to sleep, nap and stop caffeine.</p><a class="btn pri" href="#shifts">Add shifts</a></div>` + sleepNotes();
   const cafs = p.filter(v => v.main || v.k === 'rec').map(v => ({ k: 'caf', b: v.b - st.set.cafGap * H }));
-  let html = `<div class="card"><div class="legend"><span><i style="background:var(--shift)"></i>Shift</span><span><i style="background:var(--slp)"></i>Sleep</span><span><i style="background:var(--nap)"></i>Nap</span><span><i style="background:var(--ink);width:3px"></i>Caffeine last call</span></div>`;
+  let html = nextSleepCard(n) + `<div class="card"><div class="legend"><span><i style="background:var(--shift)"></i>Shift</span><span><i style="background:var(--slp)"></i>Sleep</span><span><i style="background:var(--nap)"></i>Nap</span><span><i style="background:var(--ink);width:3px"></i>Caffeine last call</span></div>`;
   for (let i = 0; i < 7; i++) {
     const a = addD(d0, i), b = addD(d0, i + 1), A = a.getTime(), B = b.getTime(), W = B - A;
     const pos = (x, y) => { const l = (Math.max(x, A) - A) / W * 100, r = (Math.min(y, B) - A) / W * 100; return `left:${l.toFixed(2)}%;width:${Math.max(r - l, .6).toFixed(2)}%`; };
@@ -701,17 +721,26 @@ function vSleep() {
   }
   return html + `</div>` + sleepNotes();
 }
+function nextSleepCard(n) {
+  const ns = nextMainSleep(n), v = ns.now || plan().find(z => z.k !== 'gap' && z.main && z.b === ns.b);
+  const b = v ? v.b : ns.b, e = v ? v.e : 0; // a usual-bedtime night has no planned end, so none is claimed
+  const gap = ns.now ? null : plan().find(z => z.k === 'gap' && z.b < b && z.b + 24 * H > n.getTime() && active().some(x => x.S > n && x.S.getTime() >= z.b && x.S.getTime() < b));
+  return `<section class="card nsl" aria-label="Next sleep"><h2 style="margin:0"><span class="t">${IC.bed}${ns.now ? 'Sleep now' : 'Next sleep'}</span></h2>
+  <div class="kpi">${ns.now ? `Until ${ft(e)}` : ft(b)}</div>
+  <p class="muted small num" style="margin:0">${ns.now ? `Started ${ft(b)} · ${fdur(e - n)} left` : `${rel(new Date(b))}${v ? `, until ${ft(e)} · ${fdur(e - b)}` : ', your usual bedtime'}`}</p>${gap ? `<p class="small bad" style="margin:8px 0 0">${esc(gap.txt)}</p>` : ''}</section>`;
+}
 function sleepNotes() {
   const s = st.set;
-  return `<section class="card"><h2><span class="t">${IC.bed}How the plan works</span></h2>
-  <ul class="small" style="margin:0;padding-left:18px">
+  return `<section class="card"><p class="small" style="margin:0 0 4px">General wellness suggestions, not medical advice. If you are too drowsy to drive, don't.</p>
+  <details id="how" ${ui.how ? 'open' : ''}><summary>How the plan works</summary>
+  <ul class="small" style="margin:4px 0 0;padding-left:18px">
   <li>You arrive ${s.arrive} min before each shift starts. The plan counts that, plus your ${s.commute} min drive and 30 min to get ready.</li>
   <li>Between nights: sleep starts ${s.commute + s.wind} min after the shift ends (your ${s.commute} min drive plus ${s.wind} min to wind down), up to ${s.sleep} h, and ends at least ${s.commute + 60 + s.arrive} min before the next shift.</li>
   <li>${s.nap ? `Before the first night of a run: a ${s.nap}-minute nap that ends ${s.arrive + s.commute + 30} min before the shift starts (30 min before you leave).` : 'No pre-shift nap (set to 0 in Settings, Advanced timing).'}</li>
   <li>After your last night: one full sleep of up to ${s.sleep} h, starting ${s.commute + s.wind} min after the shift ends. Days off stay on the night schedule; nothing switches you back to days.</li>
   <li>Before a day shift: ${s.sleep} h ending ${s.commute + s.dayBuf + s.arrive} min before the start.</li>
   <li>Caffeine last call is ${s.cafGap} h before each main sleep. Naps get no cutoff.</li></ul>
-  <p class="note">These are general wellness suggestions worked out from your shift times, not medical advice. Adjust the inputs in Settings. NIOSH's free training for nurses covers why sleep comes first, making the room dark and quiet, and drowsy driving after nights: <a href="https://www.cdc.gov/niosh/docs/2015-115/" target="_blank" rel="noopener">NIOSH Training for Nurses on Shift Work and Long Work Hours</a>. Caffeine timing: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807/" target="_blank" rel="noopener">Drake et al., J Clin Sleep Med 2013</a>. If you are too drowsy to drive, don't.</p></section>`;
+  <p class="note">These are general wellness suggestions worked out from your shift times, not medical advice. Adjust the inputs in Settings. NIOSH's free training for nurses covers why sleep comes first, making the room dark and quiet, and drowsy driving after nights: <a href="https://www.cdc.gov/niosh/docs/2015-115/" target="_blank" rel="noopener">NIOSH Training for Nurses on Shift Work and Long Work Hours</a>. Caffeine timing: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807/" target="_blank" rel="noopener">Drake et al., J Clin Sleep Med 2013</a>. If you are too drowsy to drive, don't.</p></details></section>`;
 }
 
 function totals(a, b) {
@@ -814,19 +843,24 @@ function vShifts() {
   const weeks = Math.ceil((off + last.getDate()) / 7);
   const byDay = {};
   for (const x of shifts()) (byDay[dk(x.S)] = byDay[dk(x.S)] || []).push(x);
-  const todayK = dk(n), mi = markIdx(), rw = restWarn(n);
+  const todayK = dk(n), mi = markIdx(), rw = restWarn(n), used = new Set(); // symbols drawn on this page of the calendar, for the key
   let cal = `<div class="cal">${Array.from({ length: 7 }, (_, i) => `<div class="dh">${DOW[(i + s.week) % 7]}</div>`).join('')}`;
   for (let i = 0; i < weeks * 7; i++) {
     const d = addD(start, i), k = dk(d), xs = byDay[k] || [];
     const night = xs.some(isNight);
     const hn = holName(k), pay = isPay(k), om = mi.off[k], dues = mi.due[k] || [], deads = mi.dead[k] || [], wn = rw.cells.has(k);
+    for (const [id, on] of [['hol*', hn], ['pay', pay], ['off', om], ['due', dues.length], ['dead', deads.length], ['rest', wn]]) if (on) used.add(id);
+    for (const x of xs) for (const g of tg(x)) used.add(g);
     const lab = xs.map(x => { const c = tg(x).filter(g => g !== 'cx').map(g => TAGS.find(t => t[0] === g)[2].replace('ON CALL', 'CALL')).join(' '), l = esc(x.t ? x.t : fshort(x.s.slice(11))) + (c ? ' ' + c : ''); return isCx(x) ? `<s>${l}</s>` : l; }).join(' ');
     const gl = [hn ? '<b class="g hol">&#9733;</b>' : '', om ? `<b class="g off">${OFFS[om.t]}</b>` : '', pay ? '<b class="g pay">$</b>' : '', dues.length ? '<b class="g due">!</b>' : '', deads.length ? '<b class="g dead">&#9670;</b>' : '', wn ? '<b class="g warn">&#9650;</b>' : ''].filter(Boolean).join('');
     const aria = `${fday(d)}${xs.length ? ', ' + xs.map(x => span(x.S, x.E) + (isCx(x) ? ' called off' : '') + (isCall(x) ? ' on call' : '') + (tg(x).includes('chg') ? ' charge' : '') + (tg(x).includes('ot') ? ' overtime' : '') + (tg(x).includes('hol') ? ' holiday' : '')).join(', ') : ', no shift'}${hn ? ', holiday: ' + hn : ''}${pay ? ', payday' : ''}${om ? ', time off: ' + om.t : ''}${dues.length ? ', due: ' + dues.map(z => z.t).join(', ') : ''}${deads.length ? ', schedule deadline: ' + deads.map(z => z.t).join(', ') : ''}${wn ? ', rest warning' : ''}`;
     cal += `<button data-a="day" data-d="${k}" class="${d.getMonth() !== m - 1 ? 'out ' : ''}${k === todayK ? 'today ' : ''}${xs.length ? 'has ' : ''}${pay ? 'pay ' : ''}${hn ? 'hol ' : ''}${om ? 'off ' : ''}${night ? 'night' : ''}" aria-label="${esc(aria)}"><span>${d.getDate()}</span>${xs.length ? `<em>${lab}</em>` : ''}${gl ? `<span class="mks" aria-hidden="true">${gl}</span>` : ''}</button>`;
   }
   cal += `</div>`;
-  const leg = [T.hol ? '<span><b class="g hol">&#9733;</b>US holiday</span>' : '', T.pay && s.payday ? '<span><b class="g pay">$</b>Payday</span>' : '', T.off ? '<span><i class="hatch"></i>Time off</span>' : '', T.tags ? '<span><b>CHG OT HOL</b> tags, <s>struck</s> called off</span>' : '', T.due ? '<span><b class="g due">!</b>Due date</span>' : '', T.dead ? '<span><b class="g dead">&#9670;</b>Deadline</span>' : '', T.rest ? '<span><b class="g warn">&#9650;</b>Rest warning</span>' : ''].filter(Boolean);
+  const tagKey = { call: 'On call', chg: 'Charge', ot: 'Overtime', hol: 'Holiday shift' };
+  const leg = [['hol*', '<b class="g hol">&#9733;</b>US holiday'], ['pay', '<b class="g pay">$</b>Payday'], ['off', '<i class="hatch"></i>Time off'],
+    ...Object.entries(tagKey).map(([g, l]) => [g, `<b>${g === 'call' ? 'CALL' : TAGS.find(t => t[0] === g)[2]}</b>${l}`]), ['cx', '<s>Struck</s>called off'],
+    ['due', '<b class="g due">!</b>Due date'], ['dead', '<b class="g dead">&#9670;</b>Deadline'], ['rest', '<b class="g warn">&#9650;</b>Rest warning']].filter(([k]) => used.has(k)).map(([, l]) => `<span>${l}</span>`);
   const legend = leg.length ? `<div class="legend" style="margin:10px 0 0">${leg.join('')}</div>` : '';
   const fill = ui.fill ? `<div class="fillbar"><p class="small" style="margin:0 0 8px"><b>Fill mode.</b> Pick a shift, then tap days to add or remove it.</p><div class="row">${s.presets.map((p, i) => `<button class="chip" aria-pressed="${i === ui.fp}" data-a="fp" data-i="${i}">${esc(p.n)} <span class="${i === ui.fp ? '' : 'muted'}">${fshort(p.s)}–${fshort(p.e)}</span></button>`).join('')}<button class="btn pri" data-a="fillDone">Done</button></div></div>` : '';
   // totals
@@ -893,7 +927,7 @@ function vPrefs() {
   ${num('runGap', 'Hours off that end a run of nights', 12, 48, 1)}
   ${num('soon', '"Shift starts soon" window (hours)', 0.5, 6, 0.5)}
   ${num('keep', 'Keep caffeine and water logs (days)', 7, 365, 1)}
-  <p class="note" style="grid-column:1/-1;margin:0">Lowering this deletes older logs right away.</p>
+  <p class="note" style="grid-column:1/-1;margin:0 0 12px">Lowering this deletes older logs right away.</p>
   ${DRINKS.map((d, i) => fld('s_drink' + i, esc(d.n) + ' (mg)', `<input type="number" id="s_drink${i}" data-drink="${i}" min="1" max="1000" step="1" value="${s.drinks[i]}" inputmode="numeric">`)).join('')}
   </div></details></section>
   <section class="card"><h2>Hours</h2><div class="grid2">
@@ -1241,7 +1275,7 @@ document.addEventListener('change', e => {
   }
   commit();
 });
-document.addEventListener('toggle', e => { if (e.target && e.target.id === 'adv') ui.adv = !!e.target.open; }, true);
+document.addEventListener('toggle', e => { if (e.target && e.target.id === 'adv') ui.adv = !!e.target.open; if (e.target && e.target.id === 'how') ui.how = !!e.target.open; }, true);
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && dr) { closeSheet(); return; }
   if (e.key === 'Tab' && dr && !$('sheet').hidden) { // keep Tab inside the open sheet
@@ -1264,6 +1298,7 @@ addEventListener('storage', e => {
 function tick() {
   const a = document.activeElement;
   if (dr || !$('sheet').hidden || (a && /INPUT|SELECT|TEXTAREA/.test(a.tagName))) { $('clock').textContent = `${fday(now())} · ${ft(now())}`; return; }
+  if (a && a.tagName === 'SUMMARY') pendingFocus = '#' + a.parentElement.id + ' summary'; // keep the keyboard's place through the redraw
   render();
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
